@@ -1,0 +1,303 @@
+1
+00:00:00,500 --> 00:00:06,525
+The diagnostic fixes an equal-weight direction across Bitcoin, Ether and Solana.
+
+2
+00:00:06,725 --> 00:00:10,125
+The scalar s controls total exposure.
+
+3
+00:00:10,325 --> 00:00:16,013
+The nominal annual standard-deviation target is ten percent; the study uses
+
+4
+00:00:16,013 --> 00:00:21,700
+square-root-of-three-hundred-sixty-five scaling to define the daily target.
+
+5
+00:00:21,900 --> 00:00:28,175
+This is the chosen convention, not a guarantee about dependent future returns.
+
+6
+00:00:28,975 --> 00:00:33,750
+Substitute w equals s b into portfolio variance.
+
+7
+00:00:33,950 --> 00:00:37,475
+The scalar appears twice, giving s squared h.
+
+8
+00:00:37,675 --> 00:00:42,400
+Taking the nonnegative square root yields s times square root h.
+
+9
+00:00:42,600 --> 00:00:49,225
+To match daily risk tau without a cap, set this expression equal to tau and solve for s.
+
+10
+00:00:51,533 --> 00:00:57,658
+The gross-exposure limit is one, and each asset’s exposure limit is one quarter.
+
+11
+00:00:57,858 --> 00:01:02,883
+With an equal-third direction, each asset receives s over three.
+
+12
+00:01:03,083 --> 00:01:09,633
+Requiring s over three to be at most one quarter gives s at most three quarters.
+
+13
+00:01:09,833 --> 00:01:14,183
+This per-asset restriction is tighter than the gross limit.
+
+14
+00:01:14,983 --> 00:01:20,458
+The feasible policy takes the smaller of the cap and the risk-target scale.
+
+15
+00:01:20,658 --> 00:01:25,933
+As forecast variance grows, the inverse-square-root curve decreases.
+
+16
+00:01:26,133 --> 00:01:29,133
+The flat part shows where the cap binds.
+
+17
+00:01:29,333 --> 00:01:36,753
+This is an illustrative curve; the final historical forecast-scale caps did not bind in the tested
+
+18
+00:01:36,753 --> 00:01:37,283
+sample.
+
+19
+00:01:39,600 --> 00:01:43,250
+Define a normalized risk-target deviation.
+
+20
+00:01:43,450 --> 00:01:50,737
+Here z is a nonnegative scalar variance argument, unrelated to the input vector in the other
+
+21
+00:01:50,737 --> 00:01:51,450
+tutorial.
+
+22
+00:01:51,650 --> 00:01:57,750
+The ratio compares predicted standard deviation at exposure s with the target.
+
+23
+00:01:57,950 --> 00:02:04,000
+Subtracting one measures relative deviation; squaring penalizes either side.
+
+24
+00:02:04,800 --> 00:02:11,650
+Differentiate the outer square, then multiply by the derivative of its inner linear expression.
+
+25
+00:02:11,850 --> 00:02:18,550
+For positive z, the second derivative is positive, so the stationary point is the unique
+
+26
+00:02:18,550 --> 00:02:20,225
+unconstrained minimum.
+
+27
+00:02:20,425 --> 00:02:26,150
+Setting the first derivative to zero gives s equal to tau over square root z.
+
+28
+00:02:26,950 --> 00:02:34,298
+If that point lies beyond the cap, the objective is decreasing over the entire feasible interval, so
+
+29
+00:02:34,298 --> 00:02:36,650
+the upper endpoint minimizes it.
+
+30
+00:02:36,850 --> 00:02:44,255
+If z is zero, the objective is one for every feasible s; the evaluator chooses the cap as a
+
+31
+00:02:44,255 --> 00:02:45,150
+convention.
+
+32
+00:02:45,350 --> 00:02:49,475
+Forecasts themselves are required to be positive.
+
+33
+00:02:51,800 --> 00:02:59,175
+Ten percent divided by square root of three hundred sixty-five is about zero point zero zero five
+
+34
+00:02:59,175 --> 00:03:01,000
+two three four two four.
+
+35
+00:03:01,200 --> 00:03:09,049
+If basket forecast variance is zero point zero zero zero four, predicted basket standard deviation
+
+36
+00:03:09,049 --> 00:03:10,250
+is two percent.
+
+37
+00:03:10,450 --> 00:03:17,625
+Dividing the target by two percent gives total exposure about twenty-six point one seven percent.
+
+38
+00:03:18,425 --> 00:03:23,925
+Each equal-weight asset receives about eight point seven two percent exposure.
+
+39
+00:03:24,125 --> 00:03:31,500
+If predicted variance quadruples, standard deviation doubles, so the uncapped exposure halves.
+
+40
+00:03:31,700 --> 00:03:36,150
+This example is arithmetic, not a recommended trade.
+
+41
+00:03:36,350 --> 00:03:42,875
+We can now ask how a forecast-induced action performs against the later realized proxy.
+
+42
+00:03:45,200 --> 00:03:50,500
+At decision time the policy knows forecast h and uses s of h.
+
+43
+00:03:50,700 --> 00:03:55,925
+After the day ends, the evaluator observes realized proxy y.
+
+44
+00:03:56,125 --> 00:04:03,152
+It compares the incurred objective with the minimum objective achievable at the same bounds if y had
+
+45
+00:04:03,152 --> 00:04:03,925
+been known.
+
+46
+00:04:04,125 --> 00:04:08,625
+Subtracting that minimum gives nonnegative excess loss.
+
+47
+00:04:09,425 --> 00:04:16,400
+The hindsight reference is not a deployable oracle and is never used to place the current order.
+
+48
+00:04:16,600 --> 00:04:23,933
+This is excess realized-proxy risk-target loss, not missed trading profit or a dynamic value
+
+49
+00:04:23,933 --> 00:04:24,650
+function.
+
+50
+00:04:24,850 --> 00:04:31,300
+Cash receives objective one because zero exposure misses a positive risk target.
+
+51
+00:04:31,500 --> 00:04:36,750
+The chosen evaluation objective determines what counts as good.
+
+52
+00:04:39,067 --> 00:04:46,092
+When neither the forecast nor hindsight scale is capped, the hindsight target deviation is zero.
+
+53
+00:04:46,292 --> 00:04:53,998
+Substituting the forecast scale into the realized objective gives square root of y over h, minus
+
+54
+00:04:53,998 --> 00:04:55,042
+one, squared.
+
+55
+00:04:55,242 --> 00:05:01,542
+Normalized QLIKE uses a different function of the same variance ratio.
+
+56
+00:05:02,342 --> 00:05:08,317
+If the realized proxy is four times the forecast, its square-root ratio is two.
+
+57
+00:05:08,517 --> 00:05:11,417
+Decision loss is therefore one.
+
+58
+00:05:11,617 --> 00:05:17,742
+QLIKE is four minus log four minus one, about one point six one four.
+
+59
+00:05:17,942 --> 00:05:21,967
+Neither value is a return or a currency amount.
+
+60
+00:05:22,167 --> 00:05:24,817
+They summarize different errors.
+
+61
+00:05:25,617 --> 00:05:30,342
+Substitute u squared for y over h and expand the square.
+
+62
+00:05:30,542 --> 00:05:38,368
+The difference becomes twice u minus one minus log u, which is nonnegative because log u is at most
+
+63
+00:05:38,368 --> 00:05:39,317
+u minus one.
+
+64
+00:05:39,517 --> 00:05:47,042
+This pointwise inequality between two losses does not make their rankings across models identical.
+
+65
+00:05:47,242 --> 00:05:51,842
+Caps can also make different forecasts yield the same action.
+
+66
+00:05:54,167 --> 00:05:57,717
+There is a further limitation worth deriving.
+
+67
+00:05:57,917 --> 00:06:01,567
+Expand the square before taking expectation.
+
+68
+00:06:01,767 --> 00:06:09,067
+For a fixed exposure s and a random future proxy Y, linearity moves the constants outside.
+
+69
+00:06:09,267 --> 00:06:14,292
+The result contains both the mean of Y and the mean of square root Y.
+
+70
+00:06:14,492 --> 00:06:17,717
+These are different statistical objects.
+
+71
+00:06:18,517 --> 00:06:23,817
+Differentiate this expected objective and set its derivative to zero.
+
+72
+00:06:24,017 --> 00:06:32,053
+When mean Y is positive, the unconstrained optimum is tau times mean square root Y divided by mean
+
+73
+00:06:32,053 --> 00:06:32,217
+Y.
+
+74
+00:06:32,417 --> 00:06:39,792
+A mean variance forecast plugged into the earlier rule need not minimize this expected objective.
+
+75
+00:06:39,992 --> 00:06:43,067
+The finite cap must also be applied.
+
+76
+00:06:43,267 --> 00:06:47,867
+We are not claiming a universally optimal decision rule.

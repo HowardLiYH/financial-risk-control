@@ -1,0 +1,127 @@
+1
+00:00:00,500 --> 00:00:05,750
+The separate operational replay does not keep equal relative weights.
+
+2
+00:00:05,950 --> 00:00:09,425
+It starts with inverse-volatility scores.
+
+3
+00:00:09,625 --> 00:00:14,900
+An asset with lower forecast volatility receives a larger score.
+
+4
+00:00:15,100 --> 00:00:20,650
+Normalizing those scores gives a direction u whose entries sum to one.
+
+5
+00:00:20,850 --> 00:00:26,675
+Changing a forecast can now alter both the direction and the total exposure.
+
+6
+00:00:27,475 --> 00:00:34,156
+The allocator scales that direction toward the risk target, clips individual components to one
+
+7
+00:00:34,156 --> 00:00:38,775
+quarter, then rechecks forecast risk and scales down if required.
+
+8
+00:00:38,975 --> 00:00:42,675
+That is different from the fixed-basket diagnostic.
+
+9
+00:00:42,875 --> 00:00:50,855
+Its account returns, fees and funding cannot be substituted into the diagnostic’s log-return basket
+
+10
+00:00:50,855 --> 00:00:51,500
+formula.
+
+11
+00:00:53,833 --> 00:01:00,083
+The account state includes cash, signed positions, entry prices and pending orders.
+
+12
+00:01:00,283 --> 00:01:04,908
+Equity equals cash plus unrealized profit at current marks.
+
+13
+00:01:05,108 --> 00:01:10,183
+A mark values a position; a fill price records a transaction.
+
+14
+00:01:10,383 --> 00:01:15,283
+They need not be the same observation or arrive at the same time.
+
+15
+00:01:16,083 --> 00:01:23,769
+An independent inventory cashbook records a fill by subtracting quantity change times fill price and
+
+16
+00:01:23,769 --> 00:01:24,383
+the fee.
+
+17
+00:01:24,583 --> 00:01:28,058
+Add marked inventory to recover equity.
+
+18
+00:01:28,258 --> 00:01:32,083
+Both accounting representations should reconcile.
+
+19
+00:01:32,283 --> 00:01:39,541
+Buying one unit at one hundred with a one-unit fee, then marking it at one hundred two, gains one
+
+20
+00:01:39,541 --> 00:01:43,058
+unit of equity net of that fee, before funding.
+
+21
+00:01:45,367 --> 00:01:52,400
+Funding uses the signed position immediately before its effective time, the funding mark and the
+
+22
+00:01:52,400 --> 00:01:52,767
+rate.
+
+23
+00:01:52,967 --> 00:02:00,242
+A positive-rate long position pays under this convention; a short position has the opposite sign.
+
+24
+00:02:00,442 --> 00:02:02,792
+Event ordering matters.
+
+25
+00:02:02,992 --> 00:02:09,017
+Using a position that only exists after the event would charge the wrong account state.
+
+26
+00:02:09,817 --> 00:02:17,422
+The replay uses dated rule evidence, rounding and minimums, later hourly trade opens with adverse
+
+27
+00:02:17,422 --> 00:02:20,167
+slippage, native marks and funding.
+
+28
+00:02:20,367 --> 00:02:27,834
+It assumes executable full quantity at that hourly open and has incomplete historical execution
+
+29
+00:02:27,834 --> 00:02:29,092
+rules and depth.
+
+30
+00:02:29,292 --> 00:02:36,423
+Accounts continue through the year without daily resets; residual inventory remains marked at the
+
+31
+00:02:36,423 --> 00:02:36,717
+end.
+
+32
+00:02:36,917 --> 00:02:42,142
+This is a research approximation, not a live execution result.
