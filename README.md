@@ -51,7 +51,7 @@ https://github.com/user-attachments/assets/c4749474-2ecd-49bb-992e-ddb8fdfbfa6c
 
 </details>
 
-[All tutorial downloads](https://github.com/HowardLiYH/financial-risk-control/releases/tag/full-tutorial-2026-12-05) include individual chapters, captions, transcripts and production source. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
+[All tutorial downloads](https://github.com/HowardLiYH/financial-risk-control/releases/tag/full-tutorial-2026-12-05) include individual chapters, captions and illustrated transcript. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
 
 ## Watch the 58-second overview
 
