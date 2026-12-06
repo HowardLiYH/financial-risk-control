@@ -1,0 +1,18 @@
+{
+  "project": "finance",
+  "scenes": 44,
+  "equations": 105,
+  "caption_cues": 570,
+  "duration_seconds": 2821.333333333333,
+  "chapters": 9,
+  "video_dimensions": [
+    1920,
+    1080
+  ],
+  "frame_rate": 30,
+  "source_consistency": true,
+  "synchronized": true,
+  "all_local_links_exist": true,
+  "decoded_frames": 84640,
+  "errors": 0
+}

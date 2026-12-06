@@ -1,0 +1,87 @@
+{
+  "title": "Financial Risk and Control",
+  "duration": 2821.333333333333,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "From prediction to a financial decision",
+      "source": "Current paper \u00a7\u00a71\u20132; completed empirical study",
+      "start": 0,
+      "end": 122.13333333333333,
+      "file": "chapter-01.mp4"
+    },
+    {
+      "number": 2,
+      "title": "Prices, returns and the quantity we predict",
+      "source": "Paper \u00a73.1; native target and causal clocks",
+      "start": 122.13333333333333,
+      "end": 326.73333333333335,
+      "file": "chapter-02.mp4"
+    },
+    {
+      "number": 3,
+      "title": "The shared forecast and residual specialists",
+      "source": "Paper \u00a73; Corsi 2009; classical MoE and shared experts",
+      "start": 326.73333333333335,
+      "end": 922.0666666666667,
+      "file": "chapter-03.mp4"
+    },
+    {
+      "number": 4,
+      "title": "Forecast loss and how the router learns",
+      "source": "Paper \u00a73.2\u20133.3; QLIKE and complete-path derivatives",
+      "start": 922.0666666666667,
+      "end": 1251.8000000000002,
+      "file": "chapter-04.mp4"
+    },
+    {
+      "number": 5,
+      "title": "Construct the synthetic financial worlds",
+      "source": "moe_research/synthetic.py; MR synthetic protocol and results",
+      "start": 1251.8000000000002,
+      "end": 1579.3333333333335,
+      "file": "chapter-05.mp4"
+    },
+    {
+      "number": 6,
+      "title": "From marginal variances to portfolio covariance",
+      "source": "Paper \u00a74.1; common causal covariance estimator",
+      "start": 1579.3333333333333,
+      "end": 1793.7666666666667,
+      "file": "chapter-06.mp4"
+    },
+    {
+      "number": 7,
+      "title": "Derive the constrained risk decision",
+      "source": "Paper \u00a74.2; fixed-direction diagnostic, not dynamic optimal control",
+      "start": 1793.7666666666667,
+      "end": 2372.5666666666666,
+      "file": "chapter-07.mp4"
+    },
+    {
+      "number": 8,
+      "title": "From a diagnostic to a continuous account",
+      "source": "Paper \u00a74.3; archived operational replay and accounting",
+      "start": 2372.5666666666666,
+      "end": 2536.5333333333333,
+      "file": "chapter-08.mp4"
+    },
+    {
+      "number": 9,
+      "title": "Read the historical evidence and its limits",
+      "source": "Paper \u00a7\u00a75\u20137; frozen PC results, no new fitting",
+      "start": 2536.5333333333333,
+      "end": 2821.3333333333335,
+      "file": "chapter-09.mp4"
+    }
+  ],
+  "scenes": 44,
+  "caption_cues": 570,
+  "voice": "am_michael",
+  "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "frame_rate": 30,
+  "width": 1920,
+  "height": 1080,
+  "caption_timing": "Measured sentences; balanced phrase subdivisions inside sentences (minimum 1.2 seconds)",
+  "new_experiments": false
+}

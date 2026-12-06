@@ -1,10 +1,10 @@
 1
-00:00:00,500 --> 00:00:07,671
-Welcome to Financial Risk and Control, a ground-up walkthrough of Yuhao Li’s completed research
+00:00:00,500 --> 00:00:04,274
+Welcome to Financial Risk and Control, a ground-up
 
 2
-00:00:07,671 --> 00:00:08,275
-project.
+00:00:04,274 --> 00:00:08,275
+walkthrough of Yuhao Li’s completed research project.
 
 3
 00:00:08,475 --> 00:00:11,875
@@ -31,61 +31,69 @@ Each question requires its own evidence.
 We forecast variability, not whether the next return is positive.
 
 9
-00:00:32,375 --> 00:00:39,025
-A model can estimate large price fluctuations and still have no skill about their direction.
+00:00:32,375 --> 00:00:35,663
+A model can estimate large price fluctuations
 
 10
-00:00:39,225 --> 00:00:46,354
-We will derive the risk target, build the shared and routed predictor, explain the synthetic tests,
+00:00:35,663 --> 00:00:39,025
+and still have no skill about their direction.
 
 11
-00:00:46,354 --> 00:00:51,250
-then follow the historical forecasts into two different evaluations.
+00:00:39,225 --> 00:00:45,129
+We will derive the risk target, build the shared and routed predictor, explain the
 
 12
+00:00:45,129 --> 00:00:51,250
+synthetic tests, then follow the historical forecasts into two different evaluations.
+
+13
 00:00:51,450 --> 00:00:55,825
 The study’s financial routing increment is inconclusive.
 
-13
+14
 00:00:58,133 --> 00:01:04,408
 HAR comes from Corsi’s heterogeneous autoregressive approach to volatility.
 
-14
-00:01:04,608 --> 00:01:11,938
-Classical mixture-of-experts work by Jacobs and by Jordan and Jacobs supplies input-dependent
-
 15
-00:01:11,938 --> 00:01:12,883
-combination.
+00:01:04,608 --> 00:01:09,100
+Classical mixture-of-experts work by Jacobs and by Jordan
 
 16
+00:01:09,100 --> 00:01:12,883
+and Jacobs supplies input-dependent combination.
+
+17
 00:01:13,083 --> 00:01:20,058
 Sparse MoE and DeepSeekMoE motivate conditional computation and shared contributions.
 
-17
-00:01:20,258 --> 00:01:27,433
-These are architectural precedents, not evidence that the resulting financial model is profitable.
-
 18
-00:01:28,233 --> 00:01:34,966
-The manuscript also discusses closer residual-mixture studies, volatility management and
+00:01:20,258 --> 00:01:23,809
+These are architectural precedents, not evidence
 
 19
-00:01:34,966 --> 00:01:37,108
-decision-focused prediction.
+00:01:23,809 --> 00:01:27,433
+that the resulting financial model is profitable.
 
 20
+00:01:28,233 --> 00:01:32,977
+The manuscript also discusses closer residual-mixture studies,
+
+21
+00:01:32,977 --> 00:01:37,108
+volatility management and decision-focused prediction.
+
+22
 00:01:37,308 --> 00:01:43,433
 Our models are trained for forecast loss, then evaluated on induced decisions.
 
-21
+23
 00:01:43,633 --> 00:01:48,033
 They do not optimize a multi-period trading objective.
 
-22
-00:01:48,233 --> 00:01:55,289
-Citations and the literature access limitations are linked in the transcript; we do not claim the
+24
+00:01:48,233 --> 00:01:54,271
+Citations and the literature access limitations are linked in the transcript; we do
 
-23
-00:01:55,289 --> 00:02:00,308
-first residual mixture or the first forecast-to-portfolio comparison.
+25
+00:01:54,271 --> 00:02:00,308
+not claim the first residual mixture or the first forecast-to-portfolio comparison.

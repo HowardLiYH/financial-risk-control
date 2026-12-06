@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://howardliyh.github.io/financial-risk-control/"><strong>Project page</strong></a> &nbsp;·&nbsp;
-  <a href="#watch-the-full-ground-up-tutorial"><strong>37-minute tutorial</strong></a> &nbsp;·&nbsp;
+  <a href="#watch-the-full-ground-up-tutorial"><strong>full tutorial</strong></a> &nbsp;·&nbsp;
   <a href="docs/v2/paper_completion/paper.pdf"><strong>Paper</strong></a> &nbsp;·&nbsp;
   <a href="docs/v2/paper_completion/supplement.pdf"><strong>Supplement</strong></a> &nbsp;·&nbsp;
   <a href="docs/v2/paper_completion/INTERVIEW_RESEARCH_BRIEF.md"><strong>Research brief</strong></a> &nbsp;·&nbsp;
@@ -28,30 +28,34 @@
 
 ## Watch the full ground-up tutorial
 
-https://github.com/user-attachments/assets/c4749474-2ecd-49bb-992e-ddb8fdfbfa6c
+[![Watch the revised full tutorial](site/tutorial/poster.jpg)](https://howardliyh.github.io/financial-risk-control/tutorial/)
 
-**37:09 · 9 chapters · Michael narration · Manim animation · English captions.** Follow the synthetic data construction, model architecture, mathematical derivations and completed results step by step. Worked examples and measured findings are labeled separately.
+**47:01 · 9 chapters · Michael narration · Manim animation · English captions.** Revised after the paper/code and visual review. Follow the synthetic data construction, model architecture, mathematical derivations and completed results step by step. Worked examples and measured findings are labeled separately.
 
-[Watch with chapters and illustrated transcript](https://howardliyh.github.io/financial-risk-control/tutorial/) · [Download full MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/full-tutorial.mp4) · [Text transcript](site/tutorial/transcript.md) · [SRT captions](site/tutorial/full-tutorial.srt) · [WebVTT captions](site/tutorial/full-tutorial.vtt) · [Production and verification](docs/full-tutorial/README.md)
+New worked examples: HAR averages, standardization, ridge and smearing, softmax weights, and expected decision loss; corrected covariance and risk-exposure animations.
+
+[Watch with chapters and illustrated transcript](https://howardliyh.github.io/financial-risk-control/tutorial/) · [Download full MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/full-tutorial.mp4) · [Text transcript](site/tutorial/transcript.md) · [SRT captions](site/tutorial/full-tutorial.srt) · [WebVTT captions](site/tutorial/full-tutorial.vtt) · [Production and verification](docs/full-tutorial/README.md)
 
 <details>
 <summary><strong>Jump to a chapter or download it individually</strong></summary>
 
 | Start | Chapter | Download |
 | --- | --- | --- |
-| [0:00](https://howardliyh.github.io/financial-risk-control/tutorial/?t=0.000) | From prediction to a financial decision | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-01.mp4) · [captions](site/tutorial/chapter-01.vtt) |
-| [2:02](https://howardliyh.github.io/financial-risk-control/tutorial/?t=122.133) | Prices, returns and the quantity we predict | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-02.mp4) · [captions](site/tutorial/chapter-02.vtt) |
-| [5:27](https://howardliyh.github.io/financial-risk-control/tutorial/?t=326.733) | The shared forecast and residual specialists | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-03.mp4) · [captions](site/tutorial/chapter-03.vtt) |
-| [9:40](https://howardliyh.github.io/financial-risk-control/tutorial/?t=580.267) | Forecast loss and how the router learns | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-04.mp4) · [captions](site/tutorial/chapter-04.vtt) |
-| [13:49](https://howardliyh.github.io/financial-risk-control/tutorial/?t=828.733) | Construct the synthetic financial worlds | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-05.mp4) · [captions](site/tutorial/chapter-05.vtt) |
-| [19:16](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1156.267) | From marginal variances to portfolio covariance | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-06.mp4) · [captions](site/tutorial/chapter-06.vtt) |
-| [22:51](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1370.700) | Derive the constrained risk decision | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-07.mp4) · [captions](site/tutorial/chapter-07.vtt) |
-| [29:40](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1780.367) | From a diagnostic to a continuous account | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-08.mp4) · [captions](site/tutorial/chapter-08.vtt) |
-| [32:24](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1944.333) | Read the historical evidence and its limits | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-09.mp4) · [captions](site/tutorial/chapter-09.vtt) |
+| [0:00](https://howardliyh.github.io/financial-risk-control/tutorial/?t=0.000) | From prediction to a financial decision | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-01.mp4) · [captions](site/tutorial/chapter-01.vtt) |
+| [2:02](https://howardliyh.github.io/financial-risk-control/tutorial/?t=122.133) | Prices, returns and the quantity we predict | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-02.mp4) · [captions](site/tutorial/chapter-02.vtt) |
+| [5:27](https://howardliyh.github.io/financial-risk-control/tutorial/?t=326.733) | The shared forecast and residual specialists | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-03.mp4) · [captions](site/tutorial/chapter-03.vtt) |
+| [15:22](https://howardliyh.github.io/financial-risk-control/tutorial/?t=922.067) | Forecast loss and how the router learns | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-04.mp4) · [captions](site/tutorial/chapter-04.vtt) |
+| [20:52](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1251.800) | Construct the synthetic financial worlds | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-05.mp4) · [captions](site/tutorial/chapter-05.vtt) |
+| [26:19](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1579.333) | From marginal variances to portfolio covariance | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-06.mp4) · [captions](site/tutorial/chapter-06.vtt) |
+| [29:54](https://howardliyh.github.io/financial-risk-control/tutorial/?t=1793.767) | Derive the constrained risk decision | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-07.mp4) · [captions](site/tutorial/chapter-07.vtt) |
+| [39:33](https://howardliyh.github.io/financial-risk-control/tutorial/?t=2372.567) | From a diagnostic to a continuous account | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-08.mp4) · [captions](site/tutorial/chapter-08.vtt) |
+| [42:17](https://howardliyh.github.io/financial-risk-control/tutorial/?t=2536.533) | Read the historical evidence and its limits | [MP4](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-09.mp4) · [captions](site/tutorial/chapter-09.vtt) |
 
 </details>
 
-[All tutorial downloads](https://github.com/HowardLiYH/financial-risk-control/releases/tag/full-tutorial-2026-12-05) include individual chapters, captions and illustrated transcript. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
+[Previous full tutorial (December 5)](https://github.com/HowardLiYH/financial-risk-control/releases/tag/full-tutorial-2026-12-05) remains available for provenance.
+
+[All tutorial downloads](https://github.com/HowardLiYH/financial-risk-control/releases/tag/full-tutorial-2026-12-06-v2) include individual chapters, captions and transcripts. [Production source](docs/full-tutorial/production-source/README.md) is preserved in this repository. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
 
 ## Watch the 58-second overview
 

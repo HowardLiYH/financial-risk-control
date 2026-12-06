@@ -1,0 +1,55 @@
+{
+  "title": "Financial Risk and Control",
+  "published_package": "full-tutorial-2026-12-06-v2",
+  "duration_seconds": 2821.333333333333,
+  "chapters": 9,
+  "voice": "am_michael",
+  "video_url": "https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/full-tutorial-web.mp4",
+  "release_url": "https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/",
+  "assets": {
+    "chapter-03.mp4": {
+      "bytes": 25312411,
+      "sha256": "9af6e14a588b98337e60f50360a0c9a4bda3a47064ff0a4707d038d84e04f942"
+    },
+    "full-tutorial-web.mp4": {
+      "bytes": 88852945,
+      "sha256": "8ddc08607136d1c367427c752fd6b3dae20e4df6666bc9bce214601669bd40d8"
+    },
+    "chapter-02.mp4": {
+      "bytes": 8986511,
+      "sha256": "033bb2536bc7f8682bbf2824bf92c91138f82ec9fa345cc270abdb86e3e1fb58"
+    },
+    "chapter-01.mp4": {
+      "bytes": 5455115,
+      "sha256": "3c75590ff769f6c331c574773ed1a403fad6e9581326ac16c38f03edd63e9678"
+    },
+    "chapter-05.mp4": {
+      "bytes": 13953139,
+      "sha256": "200bfb37d2e3c5618eee499685d47c087e34baa8f4c20213b9d48cfda65d9ca3"
+    },
+    "chapter-04.mp4": {
+      "bytes": 13314354,
+      "sha256": "f9aaf5f1ac6f1ecaca9c51cd7a9b003bebb17ca103f08389b32720a9943f27b9"
+    },
+    "chapter-06.mp4": {
+      "bytes": 8676771,
+      "sha256": "5703f59bfb356bdb0f1f3fad7fc5be73621586e14d1feb9ea2e468197a0bcf77"
+    },
+    "full-tutorial.mp4": {
+      "bytes": 120368195,
+      "sha256": "5a054987b56149bb9688858eaf1320cf981b54f18a87d9004a23b04b18960222"
+    },
+    "chapter-07.mp4": {
+      "bytes": 24209873,
+      "sha256": "17780fe6cfa704034a59a9efc36ccbf5551650068d22b8cbbc09053e069aa557"
+    },
+    "chapter-09.mp4": {
+      "bytes": 13344092,
+      "sha256": "b3d423a5298c4813fffcd240a16ddc5407b029eba58368bb07c7fff9ebd53a71"
+    },
+    "chapter-08.mp4": {
+      "bytes": 7135775,
+      "sha256": "171a02bb7ebce70c33f7272fb680aea3fc159c8a85e3ce32d5b35b58e9c3dc23"
+    }
+  }
+}

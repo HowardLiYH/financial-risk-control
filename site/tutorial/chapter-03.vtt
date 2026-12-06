@@ -3,11 +3,11 @@ WEBVTT
 00:00:00.500 --> 00:00:06.550
 Let L be trailing twenty-four-hour realized variance ending before the decision.
 
-00:00:06.750 --> 00:00:14.760
-The three HAR features summarize means over the last one, seven and thirty daily origins, then take
+00:00:06.750 --> 00:00:11.362
+The three HAR features summarize means over the last one,
 
-00:00:14.760 --> 00:00:15.650
-logarithms.
+00:00:11.362 --> 00:00:15.650
+seven and thirty daily origins, then take logarithms.
 
 00:00:15.850 --> 00:00:19.150
 The mean is taken before the logarithm.
@@ -24,122 +24,353 @@ Local HAR fits separate assets.
 00:00:31.850 --> 00:00:37.150
 The pooled baseline shares slopes and uses penalized asset intercepts.
 
-00:00:37.350 --> 00:00:43.929
-This lets several instruments contribute information about common relationships while retaining
+00:00:37.350 --> 00:00:41.366
+This lets several instruments contribute information about
 
-00:00:43.929 --> 00:00:45.175
-level differences.
+00:00:41.366 --> 00:00:45.175
+common relationships while retaining level differences.
 
-00:00:45.375 --> 00:00:52.516
-Training-only standardization, ridge regularization and residual smearing are part of the actual
+00:00:45.375 --> 00:00:50.136
+Training-only standardization, ridge regularization and residual
 
-00:00:52.516 --> 00:00:54.525
-positive-forecast pipeline.
+00:00:50.136 --> 00:00:54.525
+smearing are part of the actual positive-forecast pipeline.
 
 00:00:54.725 --> 00:00:59.975
 Shared information is already a strong baseline before adding experts.
 
-00:01:02.300 --> 00:01:09.175
-Each of three residual experts has four coefficients: an intercept and three feature weights.
+00:01:02.300 --> 00:01:06.950
+Use thirty illustrative past daily-origin variance measurements.
 
-00:01:09.375 --> 00:01:12.900
+00:01:07.150 --> 00:01:10.950
+The latest is zero point zero zero zero four.
+
+00:01:11.150 --> 00:01:15.700
+The preceding six are each zero point zero zero zero one.
+
+00:01:15.900 --> 00:01:21.100
+The twenty-three before those are each zero point zero zero zero two.
+
+00:01:21.300 --> 00:01:27.050
+These windows overlap: the latest value belongs to all three averages.
+
+00:01:27.850 --> 00:01:31.850
+The one-day summary is simply the latest value.
+
+00:01:32.050 --> 00:01:35.888
+For seven days, add the latest value and the six
+
+00:01:35.888 --> 00:01:40.125
+preceding values, obtaining zero point zero zero one.
+
+00:01:40.325 --> 00:01:42.400
+Divide by seven.
+
+00:01:42.600 --> 00:01:48.425
+The result is about zero point zero zero zero one four two eight five seven.
+
+00:01:49.225 --> 00:01:55.050
+For thirty days, add the older twenty-three measurements to the same seven-day total.
+
+00:01:55.250 --> 00:01:58.725
+The sum is zero point zero zero five six.
+
+00:01:58.925 --> 00:02:01.025
+Divide by thirty.
+
+00:02:01.225 --> 00:02:04.549
+Only then take the natural logarithm of each
+
+00:02:04.549 --> 00:02:08.175
+average to obtain the three feature coordinates.
+
+00:02:08.375 --> 00:02:14.300
+This preserves the distinction between log of an average and average of logs.
+
+00:02:16.600 --> 00:02:20.262
+The model standardizes each logged feature using
+
+00:02:20.262 --> 00:02:23.925
+a mean and scale fitted on mature training data.
+
+00:02:24.125 --> 00:02:29.775
+Subtract the training mean, then divide by its training standard deviation.
+
+00:02:29.975 --> 00:02:33.948
+In this illustration, negative eight minus negative
+
+00:02:33.948 --> 00:02:37.375
+nine is one; dividing by one half gives two.
+
+00:02:37.575 --> 00:02:42.375
+Test observations never recompute these training statistics.
+
+00:02:42.575 --> 00:02:46.825
+A constant training feature uses a safe unit scale.
+
+00:02:47.625 --> 00:02:51.880
+The pooled HAR model predicts log variance using common
+
+00:02:51.880 --> 00:02:56.600
+slopes beta and an asset-specific intercept adjustment alpha.
+
+00:02:56.800 --> 00:03:00.500
+Local HAR fits separate assets instead.
+
+00:03:00.700 --> 00:03:05.240
+The shared slopes let data from several assets inform the same
+
+00:03:05.240 --> 00:03:10.000
+relationship; the intercept allows a persistent level difference.
+
+00:03:10.800 --> 00:03:16.900
+Ridge fitting minimizes mean squared log-target error plus quadratic penalties.
+
+00:03:17.100 --> 00:03:22.819
+The frozen implementation penalizes common slopes with zero point zero one
+
+00:03:22.819 --> 00:03:28.925
+and asset adjustments with zero point one; the global intercept is unpenalized.
+
+00:03:29.125 --> 00:03:32.725
+Squaring large coefficients makes them costly.
+
+00:03:32.925 --> 00:03:38.100
+This is a training objective, not an additional prediction-time term.
+
+00:03:38.300 --> 00:03:43.300
+A tiny positive floor is applied before taking logs of targets.
+
+00:03:44.100 --> 00:03:50.000
+For arithmetic, assume these fitted coefficients rather than estimating new ones.
+
+00:03:50.200 --> 00:03:56.025
+The slope contribution is zero point four plus zero minus zero point one.
+
+00:03:56.225 --> 00:04:01.800
+Add the intercept negative eight point three and the zero asset adjustment.
+
+00:04:02.000 --> 00:04:05.425
+The predicted log level is negative eight.
+
+00:04:05.625 --> 00:04:10.350
+We still need to explain the conversion back to positive variance.
+
+00:04:12.667 --> 00:04:19.217
+A log-space residual e becomes a multiplicative factor after exponentiation.
+
+00:04:19.417 --> 00:04:25.542
+Even if residuals average to zero, their exponentials need not average to one.
+
+00:04:25.742 --> 00:04:29.504
+Exponentiating only the fitted log level therefore
+
+00:04:29.504 --> 00:04:33.567
+need not reproduce the arithmetic scale of the target.
+
+00:04:34.367 --> 00:04:38.722
+The implementation estimates a smearing factor from training
+
+00:04:38.722 --> 00:04:42.642
+residuals, with numerical clipping for extreme values.
+
+00:04:42.842 --> 00:04:48.036
+For two illustrative residuals, positive and negative log two, the
+
+00:04:48.036 --> 00:04:53.467
+residual mean is zero but the exponential mean is one point two five.
+
+00:04:53.667 --> 00:04:59.192
+This simple example explains why the correction is not automatically one.
+
+00:04:59.992 --> 00:05:06.092
+Multiply the exponentiated fitted log level by the training smearing factor.
+
+00:05:06.292 --> 00:05:10.575
+With our previous negative-eight log prediction, this gives
+
+00:05:10.575 --> 00:05:15.367
+approximately zero point zero zero zero four one nine three three.
+
+00:05:15.567 --> 00:05:20.367
+The implementation finally clips to its positive variance bounds.
+
+00:05:20.567 --> 00:05:24.475
+This empirical scale correction is not a guarantee
+
+00:05:24.475 --> 00:05:27.992
+of calibration under a changing distribution.
+
+00:05:30.300 --> 00:05:34.261
+Each of three residual experts has four coefficients:
+
+00:05:34.261 --> 00:05:37.175
+an intercept and three feature weights.
+
+00:05:37.375 --> 00:05:40.900
 Its weighted sum passes through a scaled tanh.
 
-00:01:13.100 --> 00:01:20.125
-Since tanh lies between negative one and one, each correction lies between negative three and three.
+00:05:41.100 --> 00:05:44.648
+Since tanh lies between negative one and one, each
 
-00:01:20.325 --> 00:01:27.000
+00:05:44.648 --> 00:05:48.125
+correction lies between negative three and three.
+
+00:05:48.325 --> 00:05:55.000
 These are corrections to log variance, not three independent probability distributions.
 
-00:01:27.800 --> 00:01:31.125
+00:05:55.800 --> 00:05:59.125
 The positive shared forecast is v zero.
 
-00:01:31.325 --> 00:01:36.750
+00:05:59.325 --> 00:06:04.750
 Add the mixture correction delta to its logarithm, then exponentiate.
 
-00:01:36.950 --> 00:01:42.550
+00:06:04.950 --> 00:06:10.550
 Algebraically this multiplies the baseline by exponential of delta.
 
-00:01:42.750 --> 00:01:47.075
+00:06:10.750 --> 00:06:15.075
 A correction of log two doubles the variance forecast.
 
-00:01:47.275 --> 00:01:50.650
+00:06:15.275 --> 00:06:18.650
 A correction of zero leaves it unchanged.
 
-00:01:50.850 --> 00:01:58.875
-The implementation also clips final log variance between log ten to the negative twelve and log ten.
+00:06:18.850 --> 00:06:22.741
+The implementation also clips final log variance
 
-00:02:01.200 --> 00:02:05.575
+00:06:22.741 --> 00:06:26.875
+between log ten to the negative twelve and log ten.
+
+00:06:29.200 --> 00:06:33.575
 The router reads context rather than hidden true regimes.
 
-00:02:05.775 --> 00:02:12.850
+00:06:33.775 --> 00:06:40.850
 Context contains two log-variance ratios, age information and asset-class indicators.
 
-00:02:13.050 --> 00:02:16.600
+00:06:41.050 --> 00:06:44.600
 Adding an intercept gives ten router inputs.
 
-00:02:16.800 --> 00:02:22.975
+00:06:44.800 --> 00:06:50.975
 Each logit is a weighted sum; softmax makes three positive weights adding to one.
 
-00:02:23.175 --> 00:02:27.500
+00:06:51.175 --> 00:06:55.500
 Delta is their weighted average of the bounded corrections.
 
-00:02:28.300 --> 00:02:35.075
-The experts contribute twelve parameters and the router thirty, for forty-two correction parameters.
+00:06:56.300 --> 00:06:59.585
+The experts contribute twelve parameters and the
 
-00:02:35.275 --> 00:02:38.400
+00:06:59.585 --> 00:07:03.075
+router thirty, for forty-two correction parameters.
+
+00:07:03.275 --> 00:07:06.400
 The common shared model is additional.
 
-00:02:38.600 --> 00:02:45.375
-The direct-context control uses forty-three correction parameters and the same information.
+00:07:06.600 --> 00:07:09.837
+The direct-context control uses forty-three
 
-00:02:45.575 --> 00:02:50.825
+00:07:09.837 --> 00:07:13.375
+correction parameters and the same information.
+
+00:07:13.575 --> 00:07:18.825
 Uniform experts have only twelve, so that is a smaller control.
 
-00:02:51.025 --> 00:02:57.750
+00:07:19.025 --> 00:07:25.750
 A fair comparison must state these differences, not merely count three boxes in a diagram.
 
-00:03:00.067 --> 00:03:07.345
-For a worked example, suppose the gate weights are zero point six, zero point three and zero point
+00:07:28.067 --> 00:07:33.617
+A logit is a real score before normalization, not yet a probability.
 
-00:03:07.345 --> 00:03:07.642
-one.
+00:07:33.817 --> 00:07:39.142
+Choose three illustrative scores: log six, log three and log one.
 
-00:03:07.842 --> 00:03:09.692
+00:07:39.342 --> 00:07:43.142
+Exponentiating returns six, three and one.
+
+00:07:43.342 --> 00:07:47.304
+The trained context router supplies scores in practice;
+
+00:07:47.304 --> 00:07:51.842
+we choose these values only to make the arithmetic transparent.
+
+00:07:52.642 --> 00:07:57.892
+Add the three positive values to obtain the normalizing total ten.
+
+00:07:58.092 --> 00:08:00.742
+Divide each value by ten.
+
+00:08:00.942 --> 00:08:04.767
+The resulting weights are positive and sum to one.
+
+00:08:04.967 --> 00:08:09.168
+Adding the same constant to every logit changes neither
+
+00:08:09.168 --> 00:08:13.217
+weight because the common exponential factor cancels.
+
+00:08:13.417 --> 00:08:17.487
+Subtracting the largest logit is the implementation’s
+
+00:08:17.487 --> 00:08:20.867
+numerically stable version of that identity.
+
+00:08:21.667 --> 00:08:25.542
+These are the weights used in the next worked correction.
+
+00:08:25.742 --> 00:08:29.942
+All three residual heads contribute to this soft mixture.
+
+00:08:30.142 --> 00:08:34.633
+A large weight means a large coefficient in this combination;
+
+00:08:34.633 --> 00:08:39.567
+useful economic specialization still requires comparative evidence.
+
+00:08:41.867 --> 00:08:45.580
+For a worked example, suppose the gate weights are
+
+00:08:45.580 --> 00:08:49.442
+zero point six, zero point three and zero point one.
+
+00:08:49.642 --> 00:08:51.492
 They sum to one.
 
-00:03:09.892 --> 00:03:17.196
-Suppose the three log-variance corrections are zero point two, negative zero point one and zero
+00:08:51.692 --> 00:08:55.613
+Suppose the three log-variance corrections are zero
 
-00:03:17.196 --> 00:03:18.042
-point four.
+00:08:55.613 --> 00:08:59.842
+point two, negative zero point one and zero point four.
 
-00:03:18.242 --> 00:03:22.267
+00:09:00.042 --> 00:09:04.067
 Multiply each correction by its weight, then add.
 
-00:03:23.067 --> 00:03:26.717
+00:09:04.867 --> 00:09:08.517
 The mixture correction is zero point one three.
 
-00:03:26.917 --> 00:03:34.589
-A baseline variance of zero point zero zero zero four becomes approximately zero point zero zero
+00:09:08.717 --> 00:09:13.592
+A baseline variance of zero point zero zero zero four becomes
 
-00:03:34.589 --> 00:03:37.067
-zero four five five five three.
+00:09:13.592 --> 00:09:18.867
+approximately zero point zero zero zero four five five five three.
 
-00:03:37.267 --> 00:03:44.492
-The associated standard deviation rises from two percent to about two point one three four percent.
+00:09:19.067 --> 00:09:22.605
+The associated standard deviation rises from two
 
-00:03:44.692 --> 00:03:49.367
+00:09:22.605 --> 00:09:26.292
+percent to about two point one three four percent.
+
+00:09:26.492 --> 00:09:31.167
 This is not the arithmetic average of three variance forecasts.
 
-00:03:50.167 --> 00:03:54.617
+00:09:31.967 --> 00:09:36.417
 Notice the separate roles of the exponential and square root.
 
-00:03:54.817 --> 00:04:01.767
-The exponential converts a log-variance correction into a multiplicative variance adjustment.
+00:09:36.617 --> 00:09:40.394
+The exponential converts a log-variance correction
 
-00:04:01.967 --> 00:04:06.442
+00:09:40.394 --> 00:09:43.567
+into a multiplicative variance adjustment.
+
+00:09:43.767 --> 00:09:48.242
 The square root converts variance to standard deviation.
 
-00:04:06.642 --> 00:04:11.717
+00:09:48.442 --> 00:09:53.517
 Confusing these transformations would change the financial decision.

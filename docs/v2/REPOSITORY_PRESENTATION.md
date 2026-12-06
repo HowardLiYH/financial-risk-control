@@ -13,3 +13,7 @@ The root README links to the current paper, supplement, exact result tables, sou
 ## Narrated paper overview — December 2, 2026
 
 The owner subsequently requested a short animated video in the style of the Learning Allocation overview, playable directly in the GitHub README. This presentation-only addition is documented in [the animation package](../animated-overview/README.md) and linked beside the paper. It summarizes the existing technical report, with synthetic narration, burned-in captions and source-derived result charts. It does not alter the paper, authorship-review status, scientific results, canonical task register or disabled operations. The video identifies Yuhao Li as the public presenter without revising manuscript authorship.
+
+## Revised full tutorial — December 6, 2026
+
+The current [47-minute ground-up tutorial](../full-tutorial/README.md) develops the data, forecasting models, mathematical derivations and completed findings with Michael narration, Manim animations, nine chapters, captions and an illustrated transcript. The December 6 revision adds worked examples and resolves the paper/code and visual-review findings. This presentation update leaves the paper, research evidence, canonical 78/126 register and disabled operations unchanged. Previous full and short video releases remain available.
