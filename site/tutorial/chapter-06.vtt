@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.450
+A portfolio combines returns.
+
+00:00:03.650 --> 00:00:09.825
+Squaring its centered weighted sum creates individual squared terms and cross terms.
+
+00:00:10.025 --> 00:00:12.950
+Those cross terms are covariances.
+
+00:00:13.150 --> 00:00:19.375
+Two individually risky assets can partially offset one another, or move together.
+
+00:00:19.575 --> 00:00:25.825
+Three variance forecasts alone do not specify the risk of a three-asset basket.
+
+00:00:26.625 --> 00:00:34.225
+A covariance matrix places variances on its diagonal and pairwise covariances off the diagonal.
+
+00:00:34.425 --> 00:00:42.100
+The quadratic form b transpose Sigma b expands into all weighted variance and covariance terms.
+
+00:00:42.300 --> 00:00:50.414
+Here b is a three-entry portfolio direction, Sigma is three by three, and h is one scalar predicted
+
+00:00:50.414 --> 00:00:51.725
+basket variance.
+
+00:00:54.033 --> 00:01:00.483
+Use a two-asset illustration with equal weights and two percent volatility per asset.
+
+00:01:00.683 --> 00:01:04.408
+At zero correlation, covariance is zero.
+
+00:01:04.608 --> 00:01:12.109
+Each diagonal contribution is one quarter times zero point zero zero zero four, so the total
+
+00:01:12.109 --> 00:01:15.533
+variance is zero point zero zero zero two.
+
+00:01:16.333 --> 00:01:24.198
+At correlation one half, covariance becomes one half times zero point zero two times zero point zero
+
+00:01:24.198 --> 00:01:27.658
+two, which is zero point zero zero zero two.
+
+00:01:27.858 --> 00:01:33.933
+The cross term adds zero point zero zero zero one to the basket variance.
+
+00:01:34.133 --> 00:01:41.645
+Portfolio volatility rises from about one point four one four percent to one point seven three two
+
+00:01:41.645 --> 00:01:42.258
+percent.
+
+00:01:42.458 --> 00:01:45.333
+This is why dependence matters.
+
+00:01:47.633 --> 00:01:55.158
+For each valid day, an hourly return vector contains the synchronized returns of the three assets.
+
+00:01:55.358 --> 00:01:58.483
+Its outer product is three by three.
+
+00:01:58.683 --> 00:02:04.408
+Summing the twenty-four outer products creates a realized covariance proxy.
+
+00:02:04.608 --> 00:02:11.984
+The estimator averages the last sixty valid strictly mature daily matrices, requiring at least
+
+00:02:11.984 --> 00:02:12.533
+thirty.
+
+00:02:12.733 --> 00:02:17.133
+Future target days never enter the current estimate.
+
+00:02:17.933 --> 00:02:25.108
+Normalize the averaged covariance into correlation, then shrink twenty percent toward the identity.
+
+00:02:25.308 --> 00:02:32.363
+Each candidate supplies its own standard deviations through the diagonal matrix D, while all
+
+00:02:32.363 --> 00:02:35.583
+candidates use the same R and eligibility.
+
+00:02:35.783 --> 00:02:42.433
+This separates marginal forecast differences from a changing correlation-estimation method.
+
+00:02:44.767 --> 00:02:51.567
+For any vector z, the quadratic form of an outer product is a square and cannot be negative.
+
+00:02:51.767 --> 00:02:55.742
+That makes each outer product positive semidefinite.
+
+00:02:55.942 --> 00:02:59.442
+Sums and averages preserve this property.
+
+00:02:59.642 --> 00:03:06.569
+Normalization by positive diagonal scales also preserves it; identity shrinkage adds a
+
+00:03:06.569 --> 00:03:09.067
+positive-definite contribution.
+
+00:03:09.867 --> 00:03:15.492
+Substitute D z as a new vector in the correlation quadratic form.
+
+00:03:15.692 --> 00:03:20.192
+The modeled portfolio variance is therefore nonnegative.
+
+00:03:20.392 --> 00:03:23.792
+This is an algebraic coherence guarantee.
+
+00:03:23.992 --> 00:03:30.864
+It does not guarantee that predicted variance is calibrated to future outcomes, or that a strategy
+
+00:03:30.864 --> 00:03:32.617
+using it will make money.

@@ -1,0 +1,179 @@
+1
+00:00:00,500 --> 00:00:08,850
+Absolute QLIKE combines log forecast variance and realized variance divided by forecast variance.
+
+2
+00:00:09,050 --> 00:00:13,750
+A forecast that is too small can make the ratio term large.
+
+3
+00:00:13,950 --> 00:00:18,200
+A forecast that is too large increases the logarithm.
+
+4
+00:00:18,400 --> 00:00:22,850
+The absolute loss can be negative; that is not an error.
+
+5
+00:00:23,050 --> 00:00:27,425
+What matters in a matched comparison is the loss difference.
+
+6
+00:00:28,225 --> 00:00:35,450
+For positive realized targets we can subtract the target-dependent constant log y plus one.
+
+7
+00:00:35,650 --> 00:00:43,075
+This gives normalized QLIKE, which is zero when v equals y and nonnegative otherwise.
+
+8
+00:00:43,275 --> 00:00:50,075
+Subtracting a common target-only constant preserves rankings on the same observations.
+
+9
+00:00:50,275 --> 00:00:57,775
+At zero targets the normalized expression is undefined, so absolute QLIKE is required.
+
+10
+00:01:00,100 --> 00:01:07,366
+The model naturally outputs a log-variance correction, so differentiate with respect to s, the
+
+11
+00:01:07,366 --> 00:01:08,525
+logarithm of v.
+
+12
+00:01:08,725 --> 00:01:12,425
+Substitute v equals exponential of s.
+
+13
+00:01:12,625 --> 00:01:17,475
+The loss becomes s plus y times exponential of negative s.
+
+14
+00:01:17,675 --> 00:01:23,050
+Its derivative is one minus y times exponential of negative s.
+
+15
+00:01:23,850 --> 00:01:29,725
+If the observed target is larger than the forecast, this derivative is negative.
+
+16
+00:01:29,925 --> 00:01:33,600
+A descent step can therefore increase log variance.
+
+17
+00:01:33,800 --> 00:01:39,650
+If the target is smaller, the derivative is positive and descent can decrease it.
+
+18
+00:01:39,850 --> 00:01:46,637
+This is a gradient for the realized training example, not proof that its noisy target equals the
+
+19
+00:01:46,637 --> 00:01:48,475
+true conditional variance.
+
+20
+00:01:50,800 --> 00:01:55,900
+Softmax is an exponential divided by the sum of exponentials.
+
+21
+00:01:56,100 --> 00:02:04,038
+Apply the quotient rule: if k equals j, both numerator and denominator change; otherwise only the
+
+22
+00:02:04,038 --> 00:02:05,675
+denominator changes.
+
+23
+00:02:05,875 --> 00:02:10,075
+Collecting those cases gives the displayed derivative.
+
+24
+00:02:10,275 --> 00:02:15,150
+The indicator is one for equal indices and zero otherwise.
+
+25
+00:02:15,950 --> 00:02:18,725
+Differentiate the weighted correction.
+
+26
+00:02:18,925 --> 00:02:22,675
+The indicator term picks out rho j times g j.
+
+27
+00:02:22,875 --> 00:02:27,550
+The remaining sum is g j times the whole mixture correction.
+
+28
+00:02:27,750 --> 00:02:32,025
+Subtracting gives g j times rho j minus delta.
+
+29
+00:02:32,225 --> 00:02:38,175
+The router compares a specialist correction with the mixture it is currently producing.
+
+30
+00:02:38,975 --> 00:02:45,025
+Finally use the chain rule through log variance, the mixture and the linear logit.
+
+31
+00:02:45,225 --> 00:02:50,500
+The derivative of u j transpose context is the context vector.
+
+32
+00:02:50,700 --> 00:02:54,375
+These formulas apply away from final clipping.
+
+33
+00:02:54,575 --> 00:03:01,838
+The actual implementation also handles clipping derivatives, batch averaging, regularization and
+
+34
+00:03:01,838 --> 00:03:03,200
+gradient clipping.
+
+35
+00:03:05,500 --> 00:03:12,025
+Residual experts must not train against an unrealistically accurate in-sample base.
+
+36
+00:03:12,225 --> 00:03:19,659
+Chronological out-of-fold prediction fits the shared base before a fold and predicts that later
+
+37
+00:03:19,659 --> 00:03:20,050
+fold.
+
+38
+00:03:20,250 --> 00:03:24,650
+Residual training then uses only mature labels.
+
+39
+00:03:24,850 --> 00:03:30,500
+This preserves the direction of information flow through the entire predictor.
+
+40
+00:03:31,300 --> 00:03:37,844
+The original model study used three hundred full-batch Adam steps with the frozen settings and
+
+41
+00:03:37,844 --> 00:03:40,350
+retained three initialization seeds.
+
+42
+00:03:40,550 --> 00:03:46,425
+Their variance predictions are averaged, not selected for favorable outcomes.
+
+43
+00:03:46,625 --> 00:03:52,825
+The final forecast-to-control study restores these predictions without fitting again.
+
+44
+00:03:53,025 --> 00:03:59,500
+Monthly refitting is not evidence that old capabilities survive continual learning.
+
+45
+00:03:59,700 --> 00:04:06,650
+Dense training evaluates all experts; sparse top-one inference is a separate capability.

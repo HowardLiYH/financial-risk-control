@@ -1,0 +1,191 @@
+1
+00:00:00,500 --> 00:00:06,550
+Let L be trailing twenty-four-hour realized variance ending before the decision.
+
+2
+00:00:06,750 --> 00:00:14,760
+The three HAR features summarize means over the last one, seven and thirty daily origins, then take
+
+3
+00:00:14,760 --> 00:00:15,650
+logarithms.
+
+4
+00:00:15,850 --> 00:00:19,150
+The mean is taken before the logarithm.
+
+5
+00:00:19,350 --> 00:00:22,875
+That is different from averaging logged values.
+
+6
+00:00:23,075 --> 00:00:27,675
+A small positive floor handles the logarithm’s domain.
+
+7
+00:00:28,475 --> 00:00:31,650
+Local HAR fits separate assets.
+
+8
+00:00:31,850 --> 00:00:37,150
+The pooled baseline shares slopes and uses penalized asset intercepts.
+
+9
+00:00:37,350 --> 00:00:43,929
+This lets several instruments contribute information about common relationships while retaining
+
+10
+00:00:43,929 --> 00:00:45,175
+level differences.
+
+11
+00:00:45,375 --> 00:00:52,516
+Training-only standardization, ridge regularization and residual smearing are part of the actual
+
+12
+00:00:52,516 --> 00:00:54,525
+positive-forecast pipeline.
+
+13
+00:00:54,725 --> 00:00:59,975
+Shared information is already a strong baseline before adding experts.
+
+14
+00:01:02,300 --> 00:01:09,175
+Each of three residual experts has four coefficients: an intercept and three feature weights.
+
+15
+00:01:09,375 --> 00:01:12,900
+Its weighted sum passes through a scaled tanh.
+
+16
+00:01:13,100 --> 00:01:20,125
+Since tanh lies between negative one and one, each correction lies between negative three and three.
+
+17
+00:01:20,325 --> 00:01:27,000
+These are corrections to log variance, not three independent probability distributions.
+
+18
+00:01:27,800 --> 00:01:31,125
+The positive shared forecast is v zero.
+
+19
+00:01:31,325 --> 00:01:36,750
+Add the mixture correction delta to its logarithm, then exponentiate.
+
+20
+00:01:36,950 --> 00:01:42,550
+Algebraically this multiplies the baseline by exponential of delta.
+
+21
+00:01:42,750 --> 00:01:47,075
+A correction of log two doubles the variance forecast.
+
+22
+00:01:47,275 --> 00:01:50,650
+A correction of zero leaves it unchanged.
+
+23
+00:01:50,850 --> 00:01:58,875
+The implementation also clips final log variance between log ten to the negative twelve and log ten.
+
+24
+00:02:01,200 --> 00:02:05,575
+The router reads context rather than hidden true regimes.
+
+25
+00:02:05,775 --> 00:02:12,850
+Context contains two log-variance ratios, age information and asset-class indicators.
+
+26
+00:02:13,050 --> 00:02:16,600
+Adding an intercept gives ten router inputs.
+
+27
+00:02:16,800 --> 00:02:22,975
+Each logit is a weighted sum; softmax makes three positive weights adding to one.
+
+28
+00:02:23,175 --> 00:02:27,500
+Delta is their weighted average of the bounded corrections.
+
+29
+00:02:28,300 --> 00:02:35,075
+The experts contribute twelve parameters and the router thirty, for forty-two correction parameters.
+
+30
+00:02:35,275 --> 00:02:38,400
+The common shared model is additional.
+
+31
+00:02:38,600 --> 00:02:45,375
+The direct-context control uses forty-three correction parameters and the same information.
+
+32
+00:02:45,575 --> 00:02:50,825
+Uniform experts have only twelve, so that is a smaller control.
+
+33
+00:02:51,025 --> 00:02:57,750
+A fair comparison must state these differences, not merely count three boxes in a diagram.
+
+34
+00:03:00,067 --> 00:03:07,345
+For a worked example, suppose the gate weights are zero point six, zero point three and zero point
+
+35
+00:03:07,345 --> 00:03:07,642
+one.
+
+36
+00:03:07,842 --> 00:03:09,692
+They sum to one.
+
+37
+00:03:09,892 --> 00:03:17,196
+Suppose the three log-variance corrections are zero point two, negative zero point one and zero
+
+38
+00:03:17,196 --> 00:03:18,042
+point four.
+
+39
+00:03:18,242 --> 00:03:22,267
+Multiply each correction by its weight, then add.
+
+40
+00:03:23,067 --> 00:03:26,717
+The mixture correction is zero point one three.
+
+41
+00:03:26,917 --> 00:03:34,589
+A baseline variance of zero point zero zero zero four becomes approximately zero point zero zero
+
+42
+00:03:34,589 --> 00:03:37,067
+zero four five five five three.
+
+43
+00:03:37,267 --> 00:03:44,492
+The associated standard deviation rises from two percent to about two point one three four percent.
+
+44
+00:03:44,692 --> 00:03:49,367
+This is not the arithmetic average of three variance forecasts.
+
+45
+00:03:50,167 --> 00:03:54,617
+Notice the separate roles of the exponential and square root.
+
+46
+00:03:54,817 --> 00:04:01,767
+The exponential converts a log-variance correction into a multiplicative variance adjustment.
+
+47
+00:04:01,967 --> 00:04:06,442
+The square root converts variance to standard deviation.
+
+48
+00:04:06,642 --> 00:04:11,717
+Confusing these transformations would change the financial decision.

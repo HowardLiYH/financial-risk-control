@@ -1,0 +1,9 @@
+0:00 From prediction to a financial decision
+2:02 Prices, returns and the quantity we predict
+5:27 The shared forecast and residual specialists
+9:40 Forecast loss and how the router learns
+13:49 Construct the synthetic financial worlds
+19:16 From marginal variances to portfolio covariance
+22:51 Derive the constrained risk decision
+29:40 From a diagnostic to a continuous account
+32:24 Read the historical evidence and its limits
