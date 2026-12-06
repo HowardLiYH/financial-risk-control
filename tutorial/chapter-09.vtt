@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.949
+The final study uses frozen Bitcoin, Ether and Solana perpetual forecasts from calendar twenty
+
+00:00:07.949 --> 00:00:08.900
+twenty-five.
+
+00:00:09.100 --> 00:00:14.100
+All three hundred sixty-five days remain in account chronology.
+
+00:00:14.300 --> 00:00:20.400
+The first day lacks the required mature covariance history, so every arm holds.
+
+00:00:20.600 --> 00:00:27.713
+This leaves three hundred sixty-four joint diagnostic dates and one thousand ninety-two marginal
+
+00:00:27.713 --> 00:00:28.750
+forecast rows.
+
+00:00:29.550 --> 00:00:36.600
+The account replay compares six models at two declared cost levels, with one shared cash control.
+
+00:00:36.800 --> 00:00:40.050
+All begin at ten thousand USDT.
+
+00:00:40.250 --> 00:00:47.100
+Dates are reused development evidence, not a newly opened untouched confirmation sample.
+
+00:00:47.300 --> 00:00:54.779
+Existing predictions and fixed policies are restored; the final paper stage does not refit or search
+
+00:00:54.779 --> 00:00:56.275
+for a better result.
+
+00:00:58.600 --> 00:01:04.500
+Subtract the direct-context loss from the soft-router loss on each matched date.
+
+00:01:04.700 --> 00:01:08.125
+Negative differences favor soft routing.
+
+00:01:08.325 --> 00:01:14.375
+Comparing the same dates reduces confounding from which market days are included.
+
+00:01:14.575 --> 00:01:22.300
+Nearby days can remain dependent, so treating all dates as independent draws would give a misleading
+
+00:01:22.300 --> 00:01:24.000
+precision calculation.
+
+00:01:24.800 --> 00:01:31.848
+The frozen analysis resamples fourteen-day calendar blocks, with two thousand bootstrap draws and
+
+00:01:31.848 --> 00:01:34.900
+seven- and twenty-eight-day sensitivities.
+
+00:01:35.100 --> 00:01:38.075
+The reported interval spans zero.
+
+00:01:38.275 --> 00:01:43.600
+It does not establish superiority, and it does not establish equivalence.
+
+00:01:43.800 --> 00:01:50.825
+No favorable window or new practical threshold was selected after seeing these results.
+
+00:01:53.133 --> 00:02:00.297
+Soft routing has the lowest marginal forecast point loss among the six final models on the matched
+
+00:02:00.297 --> 00:02:00.808
+sample.
+
+00:02:01.008 --> 00:02:03.633
+That is a descriptive ranking.
+
+00:02:03.833 --> 00:02:11.983
+Pooled HAR, however, has the lowest basket QLIKE and the lowest mean excess risk-target loss.
+
+00:02:12.183 --> 00:02:18.083
+Aggregation and the decision objective change what counts as a better forecast.
+
+00:02:18.883 --> 00:02:26.192
+The forecast-scale cap never binds in these historical diagnostics, so cap saturation is not the
+
+00:02:26.192 --> 00:02:28.933
+explanation for the observed result.
+
+00:02:29.133 --> 00:02:34.783
+The paper offers plausible alternatives but does not causally isolate them.
+
+00:02:34.983 --> 00:02:42.224
+A result that a mathematical fixture can produce is not automatically the cause of an empirical
+
+00:02:42.224 --> 00:02:42.833
+pattern.
+
+00:02:45.133 --> 00:02:52.460
+At base costs, the soft-router account ends at nine thousand eight hundred three point three seven
+
+00:02:52.460 --> 00:02:52.833
+USDT.
+
+00:02:53.033 --> 00:02:59.540
+Direct context ends at nine thousand eight hundred twenty point three three, and pooled HAR at nine
+
+00:02:59.540 --> 00:03:02.958
+thousand eight hundred eighty-four point three four.
+
+00:03:03.158 --> 00:03:05.683
+Cash stays at ten thousand.
+
+00:03:05.883 --> 00:03:09.708
+These are saved historical simulation outcomes.
+
+00:03:10.508 --> 00:03:15.158
+Every risky model loses money under both cost settings.
+
+00:03:15.358 --> 00:03:23.028
+A risk forecast is not an expected-return model, and the fixed long-only policy supplies no proven
+
+00:03:23.028 --> 00:03:24.358
+directional edge.
+
+00:03:24.558 --> 00:03:31.183
+Lower forecast loss, lower realized risk and better account profit are different claims.
+
+00:03:31.383 --> 00:03:38.358
+Cost stress also changes later account-dependent orders, not just a final cash deduction.
+
+00:03:40.667 --> 00:03:47.810
+The project implements a shared forecast, independent trainable residual experts, a learned gate,
+
+00:03:47.810 --> 00:03:54.217
+sparse top-one prediction and a path into independently reconciled account bookkeeping.
+
+00:03:54.417 --> 00:03:59.417
+Constructed synthetic worlds show some useful specialization.
+
+00:03:59.617 --> 00:04:06.530
+Those are real capabilities and findings, even though the primary financial routing increment
+
+00:04:06.530 --> 00:04:08.092
+remains inconclusive.
+
+00:04:08.892 --> 00:04:15.991
+The controlled state is the account, while market observations are exogenous inputs; this is not an
+
+00:04:15.991 --> 00:04:18.717
+action-conditioned market world model.
+
+00:04:18.917 --> 00:04:26.373
+Periodic refits do not establish continual retention, and this one-step risk policy is not a
+
+00:04:26.373 --> 00:04:28.967
+multi-period optimal controller.
+
+00:04:29.167 --> 00:04:36.092
+The tutorial’s purpose is to let you understand, calculate and critique the completed study.
+
+00:04:36.292 --> 00:04:42.992
+The transcript links the paper, source evidence, limitations and reproduction instructions.

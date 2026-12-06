@@ -1,0 +1,1240 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.671
+Welcome to Financial Risk and Control, a ground-up walkthrough of Yuhao Li’s completed research
+
+00:00:07.671 --> 00:00:08.275
+project.
+
+00:00:08.475 --> 00:00:11.875
+Does sharing information improve a forecast?
+
+00:00:12.075 --> 00:00:14.900
+Do specialists improve it further?
+
+00:00:15.100 --> 00:00:19.000
+Does a better forecast lead to a better decision?
+
+00:00:19.200 --> 00:00:22.875
+And does that decision help an executed account?
+
+00:00:23.075 --> 00:00:26.300
+Each question requires its own evidence.
+
+00:00:27.100 --> 00:00:32.175
+We forecast variability, not whether the next return is positive.
+
+00:00:32.375 --> 00:00:39.025
+A model can estimate large price fluctuations and still have no skill about their direction.
+
+00:00:39.225 --> 00:00:46.354
+We will derive the risk target, build the shared and routed predictor, explain the synthetic tests,
+
+00:00:46.354 --> 00:00:51.250
+then follow the historical forecasts into two different evaluations.
+
+00:00:51.450 --> 00:00:55.825
+The study’s financial routing increment is inconclusive.
+
+00:00:58.133 --> 00:01:04.408
+HAR comes from Corsi’s heterogeneous autoregressive approach to volatility.
+
+00:01:04.608 --> 00:01:11.938
+Classical mixture-of-experts work by Jacobs and by Jordan and Jacobs supplies input-dependent
+
+00:01:11.938 --> 00:01:12.883
+combination.
+
+00:01:13.083 --> 00:01:20.058
+Sparse MoE and DeepSeekMoE motivate conditional computation and shared contributions.
+
+00:01:20.258 --> 00:01:27.433
+These are architectural precedents, not evidence that the resulting financial model is profitable.
+
+00:01:28.233 --> 00:01:34.966
+The manuscript also discusses closer residual-mixture studies, volatility management and
+
+00:01:34.966 --> 00:01:37.108
+decision-focused prediction.
+
+00:01:37.308 --> 00:01:43.433
+Our models are trained for forecast loss, then evaluated on induced decisions.
+
+00:01:43.633 --> 00:01:48.033
+They do not optimize a multi-period trading objective.
+
+00:01:48.233 --> 00:01:55.289
+Citations and the literature access limitations are linked in the transcript; we do not claim the
+
+00:01:55.289 --> 00:02:00.308
+first residual mixture or the first forecast-to-portfolio comparison.
+
+00:02:02.633 --> 00:02:04.833
+A price is a level.
+
+00:02:05.033 --> 00:02:09.483
+A return measures a change relative to an earlier level.
+
+00:02:09.683 --> 00:02:15.883
+For positive prices, the log return is the natural logarithm of their ratio.
+
+00:02:16.083 --> 00:02:23.531
+If a price moves from one hundred to one hundred one, the log return is about zero point zero zero
+
+00:02:23.531 --> 00:02:27.558
+nine nine five, close to a one percent simple return.
+
+00:02:28.358 --> 00:02:34.583
+If the price then returns to one hundred, the second log return cancels the first.
+
+00:02:34.783 --> 00:02:37.958
+That tells us the net movement was zero.
+
+00:02:38.158 --> 00:02:40.883
+It does not mean nothing happened.
+
+00:02:41.083 --> 00:02:47.433
+The path moved up and down, which is important when measuring realized variability.
+
+00:02:49.733 --> 00:02:55.258
+The next-day target is the sum of twenty-four hourly squared log returns.
+
+00:02:55.458 --> 00:03:00.083
+Squaring prevents positive and negative movements from cancelling.
+
+00:03:00.283 --> 00:03:03.608
+It also gives larger movements more weight.
+
+00:03:03.808 --> 00:03:08.633
+Twenty-four returns require twenty-five valid price endpoints.
+
+00:03:08.833 --> 00:03:16.283
+The study retains jumps, requires valid native activity, and does not interpolate missing prices.
+
+00:03:17.083 --> 00:03:23.952
+In the two-return illustration, the sum of returns is zero but the sum of squared returns is
+
+00:03:23.952 --> 00:03:28.058
+approximately zero point zero zero zero one nine eight.
+
+00:03:28.258 --> 00:03:31.383
+This is a realized variance proxy.
+
+00:03:31.583 --> 00:03:38.474
+It is not the sample variance formula with its mean subtraction and divisor, and it is not the
+
+00:03:38.474 --> 00:03:41.333
+unobserved conditional variance itself.
+
+00:03:43.633 --> 00:03:46.758
+Variance uses squared return units.
+
+00:03:46.958 --> 00:03:53.308
+Its square root, standard deviation or volatility, returns to return units.
+
+00:03:53.508 --> 00:04:00.972
+A daily variance of zero point zero zero zero four corresponds to two percent daily standard
+
+00:04:00.972 --> 00:04:01.783
+deviation.
+
+00:04:01.983 --> 00:04:09.533
+Multiplying exposure by two multiplies standard deviation by two but variance by four.
+
+00:04:10.333 --> 00:04:17.233
+This identity follows because subtracting the mean and squaring also squares the constant s.
+
+00:04:17.433 --> 00:04:22.033
+It will explain the square root in the exposure formula later.
+
+00:04:22.233 --> 00:04:29.773
+For now distinguish the noisy realized target Y, the positive forecast v, and the future variability
+
+00:04:29.773 --> 00:04:31.808
+we are trying to summarize.
+
+00:04:34.133 --> 00:04:39.658
+A forecast can use only information admitted before the decision time.
+
+00:04:39.858 --> 00:04:47.022
+In this implementation, features end one hour before the daily origin, and modeled availability
+
+00:04:47.022 --> 00:04:49.208
+includes a five-minute delay.
+
+00:04:49.408 --> 00:04:56.360
+A timestamp written on a market bar is not by itself proof that the bar was available at that
+
+00:04:56.360 --> 00:04:56.883
+moment.
+
+00:04:57.683 --> 00:05:05.225
+The target contains the next twenty-four hours, so its label matures only after that horizon and the
+
+00:05:05.225 --> 00:05:06.658
+availability delay.
+
+00:05:06.858 --> 00:05:10.108
+Fitting requires strictly mature labels.
+
+00:05:10.308 --> 00:05:15.633
+The historical archive’s actual receipt time is a separate concept.
+
+00:05:15.833 --> 00:05:23.038
+These timing rules enforce the modeled information contract; they do not reconstruct every real
+
+00:05:23.038 --> 00:05:24.933
+historical network delay.
+
+00:05:27.233 --> 00:05:33.283
+Let L be trailing twenty-four-hour realized variance ending before the decision.
+
+00:05:33.483 --> 00:05:41.493
+The three HAR features summarize means over the last one, seven and thirty daily origins, then take
+
+00:05:41.493 --> 00:05:42.383
+logarithms.
+
+00:05:42.583 --> 00:05:45.883
+The mean is taken before the logarithm.
+
+00:05:46.083 --> 00:05:49.608
+That is different from averaging logged values.
+
+00:05:49.808 --> 00:05:54.408
+A small positive floor handles the logarithm’s domain.
+
+00:05:55.208 --> 00:05:58.383
+Local HAR fits separate assets.
+
+00:05:58.583 --> 00:06:03.883
+The pooled baseline shares slopes and uses penalized asset intercepts.
+
+00:06:04.083 --> 00:06:10.662
+This lets several instruments contribute information about common relationships while retaining
+
+00:06:10.662 --> 00:06:11.908
+level differences.
+
+00:06:12.108 --> 00:06:19.250
+Training-only standardization, ridge regularization and residual smearing are part of the actual
+
+00:06:19.250 --> 00:06:21.258
+positive-forecast pipeline.
+
+00:06:21.458 --> 00:06:26.708
+Shared information is already a strong baseline before adding experts.
+
+00:06:29.033 --> 00:06:35.908
+Each of three residual experts has four coefficients: an intercept and three feature weights.
+
+00:06:36.108 --> 00:06:39.633
+Its weighted sum passes through a scaled tanh.
+
+00:06:39.833 --> 00:06:46.858
+Since tanh lies between negative one and one, each correction lies between negative three and three.
+
+00:06:47.058 --> 00:06:53.733
+These are corrections to log variance, not three independent probability distributions.
+
+00:06:54.533 --> 00:06:57.858
+The positive shared forecast is v zero.
+
+00:06:58.058 --> 00:07:03.483
+Add the mixture correction delta to its logarithm, then exponentiate.
+
+00:07:03.683 --> 00:07:09.283
+Algebraically this multiplies the baseline by exponential of delta.
+
+00:07:09.483 --> 00:07:13.808
+A correction of log two doubles the variance forecast.
+
+00:07:14.008 --> 00:07:17.383
+A correction of zero leaves it unchanged.
+
+00:07:17.583 --> 00:07:25.608
+The implementation also clips final log variance between log ten to the negative twelve and log ten.
+
+00:07:27.933 --> 00:07:32.308
+The router reads context rather than hidden true regimes.
+
+00:07:32.508 --> 00:07:39.583
+Context contains two log-variance ratios, age information and asset-class indicators.
+
+00:07:39.783 --> 00:07:43.333
+Adding an intercept gives ten router inputs.
+
+00:07:43.533 --> 00:07:49.708
+Each logit is a weighted sum; softmax makes three positive weights adding to one.
+
+00:07:49.908 --> 00:07:54.233
+Delta is their weighted average of the bounded corrections.
+
+00:07:55.033 --> 00:08:01.808
+The experts contribute twelve parameters and the router thirty, for forty-two correction parameters.
+
+00:08:02.008 --> 00:08:05.133
+The common shared model is additional.
+
+00:08:05.333 --> 00:08:12.108
+The direct-context control uses forty-three correction parameters and the same information.
+
+00:08:12.308 --> 00:08:17.558
+Uniform experts have only twelve, so that is a smaller control.
+
+00:08:17.758 --> 00:08:24.483
+A fair comparison must state these differences, not merely count three boxes in a diagram.
+
+00:08:26.800 --> 00:08:34.078
+For a worked example, suppose the gate weights are zero point six, zero point three and zero point
+
+00:08:34.078 --> 00:08:34.375
+one.
+
+00:08:34.575 --> 00:08:36.425
+They sum to one.
+
+00:08:36.625 --> 00:08:43.929
+Suppose the three log-variance corrections are zero point two, negative zero point one and zero
+
+00:08:43.929 --> 00:08:44.775
+point four.
+
+00:08:44.975 --> 00:08:49.000
+Multiply each correction by its weight, then add.
+
+00:08:49.800 --> 00:08:53.450
+The mixture correction is zero point one three.
+
+00:08:53.650 --> 00:09:01.322
+A baseline variance of zero point zero zero zero four becomes approximately zero point zero zero
+
+00:09:01.322 --> 00:09:03.800
+zero four five five five three.
+
+00:09:04.000 --> 00:09:11.225
+The associated standard deviation rises from two percent to about two point one three four percent.
+
+00:09:11.425 --> 00:09:16.100
+This is not the arithmetic average of three variance forecasts.
+
+00:09:16.900 --> 00:09:21.350
+Notice the separate roles of the exponential and square root.
+
+00:09:21.550 --> 00:09:28.500
+The exponential converts a log-variance correction into a multiplicative variance adjustment.
+
+00:09:28.700 --> 00:09:33.175
+The square root converts variance to standard deviation.
+
+00:09:33.375 --> 00:09:38.450
+Confusing these transformations would change the financial decision.
+
+00:09:40.767 --> 00:09:49.117
+Absolute QLIKE combines log forecast variance and realized variance divided by forecast variance.
+
+00:09:49.317 --> 00:09:54.017
+A forecast that is too small can make the ratio term large.
+
+00:09:54.217 --> 00:09:58.467
+A forecast that is too large increases the logarithm.
+
+00:09:58.667 --> 00:10:03.117
+The absolute loss can be negative; that is not an error.
+
+00:10:03.317 --> 00:10:07.692
+What matters in a matched comparison is the loss difference.
+
+00:10:08.492 --> 00:10:15.717
+For positive realized targets we can subtract the target-dependent constant log y plus one.
+
+00:10:15.917 --> 00:10:23.342
+This gives normalized QLIKE, which is zero when v equals y and nonnegative otherwise.
+
+00:10:23.542 --> 00:10:30.342
+Subtracting a common target-only constant preserves rankings on the same observations.
+
+00:10:30.542 --> 00:10:38.042
+At zero targets the normalized expression is undefined, so absolute QLIKE is required.
+
+00:10:40.367 --> 00:10:47.632
+The model naturally outputs a log-variance correction, so differentiate with respect to s, the
+
+00:10:47.632 --> 00:10:48.792
+logarithm of v.
+
+00:10:48.992 --> 00:10:52.692
+Substitute v equals exponential of s.
+
+00:10:52.892 --> 00:10:57.742
+The loss becomes s plus y times exponential of negative s.
+
+00:10:57.942 --> 00:11:03.317
+Its derivative is one minus y times exponential of negative s.
+
+00:11:04.117 --> 00:11:09.992
+If the observed target is larger than the forecast, this derivative is negative.
+
+00:11:10.192 --> 00:11:13.867
+A descent step can therefore increase log variance.
+
+00:11:14.067 --> 00:11:19.917
+If the target is smaller, the derivative is positive and descent can decrease it.
+
+00:11:20.117 --> 00:11:26.904
+This is a gradient for the realized training example, not proof that its noisy target equals the
+
+00:11:26.904 --> 00:11:28.742
+true conditional variance.
+
+00:11:31.067 --> 00:11:36.167
+Softmax is an exponential divided by the sum of exponentials.
+
+00:11:36.367 --> 00:11:44.305
+Apply the quotient rule: if k equals j, both numerator and denominator change; otherwise only the
+
+00:11:44.305 --> 00:11:45.942
+denominator changes.
+
+00:11:46.142 --> 00:11:50.342
+Collecting those cases gives the displayed derivative.
+
+00:11:50.542 --> 00:11:55.417
+The indicator is one for equal indices and zero otherwise.
+
+00:11:56.217 --> 00:11:58.992
+Differentiate the weighted correction.
+
+00:11:59.192 --> 00:12:02.942
+The indicator term picks out rho j times g j.
+
+00:12:03.142 --> 00:12:07.817
+The remaining sum is g j times the whole mixture correction.
+
+00:12:08.017 --> 00:12:12.292
+Subtracting gives g j times rho j minus delta.
+
+00:12:12.492 --> 00:12:18.442
+The router compares a specialist correction with the mixture it is currently producing.
+
+00:12:19.242 --> 00:12:25.292
+Finally use the chain rule through log variance, the mixture and the linear logit.
+
+00:12:25.492 --> 00:12:30.767
+The derivative of u j transpose context is the context vector.
+
+00:12:30.967 --> 00:12:34.642
+These formulas apply away from final clipping.
+
+00:12:34.842 --> 00:12:42.105
+The actual implementation also handles clipping derivatives, batch averaging, regularization and
+
+00:12:42.105 --> 00:12:43.467
+gradient clipping.
+
+00:12:45.767 --> 00:12:52.292
+Residual experts must not train against an unrealistically accurate in-sample base.
+
+00:12:52.492 --> 00:12:59.925
+Chronological out-of-fold prediction fits the shared base before a fold and predicts that later
+
+00:12:59.925 --> 00:13:00.317
+fold.
+
+00:13:00.517 --> 00:13:04.917
+Residual training then uses only mature labels.
+
+00:13:05.117 --> 00:13:10.767
+This preserves the direction of information flow through the entire predictor.
+
+00:13:11.567 --> 00:13:18.111
+The original model study used three hundred full-batch Adam steps with the frozen settings and
+
+00:13:18.111 --> 00:13:20.617
+retained three initialization seeds.
+
+00:13:20.817 --> 00:13:26.692
+Their variance predictions are averaged, not selected for favorable outcomes.
+
+00:13:26.892 --> 00:13:33.092
+The final forecast-to-control study restores these predictions without fitting again.
+
+00:13:33.292 --> 00:13:39.767
+Monthly refitting is not evidence that old capabilities survive continual learning.
+
+00:13:39.967 --> 00:13:46.917
+Dense training evaluates all experts; sparse top-one inference is a separate capability.
+
+00:13:49.233 --> 00:13:53.508
+The synthetic benchmark is separate from the market data.
+
+00:13:53.708 --> 00:13:59.258
+It creates two artificial assets and five hundred twelve daily origins.
+
+00:13:59.458 --> 00:14:06.508
+In the basic family, the hidden regime changes in thirty-two-day blocks, with an asset offset.
+
+00:14:06.708 --> 00:14:10.133
+This schedule is known to the evaluator.
+
+00:14:10.333 --> 00:14:14.158
+The learner is not handed the true regime label.
+
+00:14:14.958 --> 00:14:22.208
+For each observation, sample two Gaussian variables with standard deviation zero point seven.
+
+00:14:22.408 --> 00:14:27.683
+Create a noisy visible clue around the regime index minus one.
+
+00:14:27.883 --> 00:14:33.883
+The clue is correlated with the hidden regime but does not identify it perfectly.
+
+00:14:34.083 --> 00:14:40.683
+This is a controlled way to ask whether observable context can help choose useful corrections.
+
+00:14:43.000 --> 00:14:48.950
+The three synthetic feature values are built from those draws and the noisy clue.
+
+00:14:49.150 --> 00:14:54.875
+They are constructed feature inputs, not extracted hourly market prices.
+
+00:14:55.075 --> 00:15:00.150
+Their negative scale is appropriate for log-variance-like quantities.
+
+00:15:00.350 --> 00:15:06.925
+The study’s feature processing and router then use the permitted observable information.
+
+00:15:07.725 --> 00:15:14.700
+The generator defines a shared log-variance component s and a regime-dependent correction d.
+
+00:15:14.900 --> 00:15:21.000
+The regime biases are negative zero point six, zero, and zero point six.
+
+00:15:21.200 --> 00:15:27.775
+The slopes are negative zero point nine, zero point eight, and negative zero point nine.
+
+00:15:27.975 --> 00:15:33.400
+Exponentiating s plus d produces the hidden positive variance.
+
+00:15:34.200 --> 00:15:41.461
+The observed target is noisy: multiply hidden variance by a Gamma draw with shape twelve and scale
+
+00:15:41.461 --> 00:15:42.350
+one twelfth.
+
+00:15:42.550 --> 00:15:48.500
+A Gamma variable has mean shape times scale and variance shape times scale squared.
+
+00:15:48.700 --> 00:15:52.475
+Here its mean is one and variance one twelfth.
+
+00:15:52.675 --> 00:15:59.799
+Conditional on the features and hidden regime, the observed target has mean v star but is not
+
+00:15:59.799 --> 00:16:01.025
+identical to it.
+
+00:16:03.333 --> 00:16:08.933
+Choose illustrative values, not an archived experimental observation.
+
+00:16:09.133 --> 00:16:15.808
+Regime one and noise zero point zero five give visible clue zero point zero five.
+
+00:16:16.008 --> 00:16:23.973
+Then x one is negative six point eight, x two is negative seven point one, and x zero is negative
+
+00:16:23.973 --> 00:16:26.108
+six point seven four five.
+
+00:16:26.908 --> 00:16:31.458
+Substitute the same values into the shared log component.
+
+00:16:31.658 --> 00:16:39.555
+Negative six point seven plus zero point zero seven minus zero point zero one five gives negative
+
+00:16:39.555 --> 00:16:41.508
+six point six four five.
+
+00:16:41.708 --> 00:16:46.308
+The regime-one correction is negative zero point zero eight.
+
+00:16:46.508 --> 00:16:50.883
+Add them and exponentiate to obtain the hidden variance.
+
+00:16:51.683 --> 00:16:59.398
+If the illustrative Gamma realization is one point one, the target is one point one times the latent
+
+00:16:59.398 --> 00:17:04.258
+variance, approximately zero point zero zero one three two one.
+
+00:17:04.458 --> 00:17:09.633
+The training row contains observable features and the delayed target.
+
+00:17:09.833 --> 00:17:16.508
+The true regime and oracle variance are for evaluation, not privileged router inputs.
+
+00:17:18.833 --> 00:17:24.583
+The separable family creates corrections aligned with observable regime clues.
+
+00:17:24.783 --> 00:17:32.033
+The redundant family removes the correction entirely, testing whether experts are unnecessary.
+
+00:17:32.233 --> 00:17:39.861
+The stationary family replaces regime-dependent correction with zero point six times tanh of u, a
+
+00:17:39.861 --> 00:17:45.758
+smooth nonlinearity that does not require meaningful regime specialization.
+
+00:17:46.558 --> 00:17:50.408
+The rare family makes the third regime infrequent.
+
+00:17:50.608 --> 00:17:57.783
+The misleading family removes context for an interval and later reverses the visible clue.
+
+00:17:57.983 --> 00:18:04.531
+The recurrence family blends neighboring corrections over time and reverses the correction during
+
+00:18:04.531 --> 00:18:05.408
+one interval.
+
+00:18:05.608 --> 00:18:09.983
+Eight generator seeds per family give forty-eight cases.
+
+00:18:10.183 --> 00:18:17.505
+These deliberate constructions test mechanisms; they are not evidence about actual cryptocurrency
+
+00:18:17.505 --> 00:18:18.108
+returns.
+
+00:18:20.433 --> 00:18:25.558
+Soft routing learned the separable positive control in all eight seeds.
+
+00:18:25.758 --> 00:18:33.807
+Its mean normalized QLIKE there was about zero point zero seven six eight, compared with zero point
+
+00:18:33.807 --> 00:18:37.058
+zero eight one three for direct context.
+
+00:18:37.258 --> 00:18:41.583
+But a positive constructed case is only one test.
+
+00:18:41.783 --> 00:18:46.058
+The direct-context control won the rare-regime mean.
+
+00:18:46.858 --> 00:18:54.056
+The recurrence family exposed harm under the expanding-refit procedure, and soft routing was worse
+
+00:18:54.056 --> 00:18:56.333
+than direct context on average.
+
+00:18:56.533 --> 00:19:03.795
+Top-one prediction was worse than soft routing in every family, despite executing fewer expert
+
+00:19:03.795 --> 00:19:04.258
+calls.
+
+00:19:04.458 --> 00:19:07.558
+All families remain in the evidence.
+
+00:19:07.758 --> 00:19:14.458
+We do not turn the favorable case into a universal specialization or retention claim.
+
+00:19:16.767 --> 00:19:19.717
+A portfolio combines returns.
+
+00:19:19.917 --> 00:19:26.092
+Squaring its centered weighted sum creates individual squared terms and cross terms.
+
+00:19:26.292 --> 00:19:29.217
+Those cross terms are covariances.
+
+00:19:29.417 --> 00:19:35.642
+Two individually risky assets can partially offset one another, or move together.
+
+00:19:35.842 --> 00:19:42.092
+Three variance forecasts alone do not specify the risk of a three-asset basket.
+
+00:19:42.892 --> 00:19:50.492
+A covariance matrix places variances on its diagonal and pairwise covariances off the diagonal.
+
+00:19:50.692 --> 00:19:58.367
+The quadratic form b transpose Sigma b expands into all weighted variance and covariance terms.
+
+00:19:58.567 --> 00:20:06.680
+Here b is a three-entry portfolio direction, Sigma is three by three, and h is one scalar predicted
+
+00:20:06.680 --> 00:20:07.992
+basket variance.
+
+00:20:10.300 --> 00:20:16.750
+Use a two-asset illustration with equal weights and two percent volatility per asset.
+
+00:20:16.950 --> 00:20:20.675
+At zero correlation, covariance is zero.
+
+00:20:20.875 --> 00:20:28.376
+Each diagonal contribution is one quarter times zero point zero zero zero four, so the total
+
+00:20:28.376 --> 00:20:31.800
+variance is zero point zero zero zero two.
+
+00:20:32.600 --> 00:20:40.465
+At correlation one half, covariance becomes one half times zero point zero two times zero point zero
+
+00:20:40.465 --> 00:20:43.925
+two, which is zero point zero zero zero two.
+
+00:20:44.125 --> 00:20:50.200
+The cross term adds zero point zero zero zero one to the basket variance.
+
+00:20:50.400 --> 00:20:57.912
+Portfolio volatility rises from about one point four one four percent to one point seven three two
+
+00:20:57.912 --> 00:20:58.525
+percent.
+
+00:20:58.725 --> 00:21:01.600
+This is why dependence matters.
+
+00:21:03.900 --> 00:21:11.425
+For each valid day, an hourly return vector contains the synchronized returns of the three assets.
+
+00:21:11.625 --> 00:21:14.750
+Its outer product is three by three.
+
+00:21:14.950 --> 00:21:20.675
+Summing the twenty-four outer products creates a realized covariance proxy.
+
+00:21:20.875 --> 00:21:28.251
+The estimator averages the last sixty valid strictly mature daily matrices, requiring at least
+
+00:21:28.251 --> 00:21:28.800
+thirty.
+
+00:21:29.000 --> 00:21:33.400
+Future target days never enter the current estimate.
+
+00:21:34.200 --> 00:21:41.375
+Normalize the averaged covariance into correlation, then shrink twenty percent toward the identity.
+
+00:21:41.575 --> 00:21:48.629
+Each candidate supplies its own standard deviations through the diagonal matrix D, while all
+
+00:21:48.629 --> 00:21:51.850
+candidates use the same R and eligibility.
+
+00:21:52.050 --> 00:21:58.700
+This separates marginal forecast differences from a changing correlation-estimation method.
+
+00:22:01.033 --> 00:22:07.833
+For any vector z, the quadratic form of an outer product is a square and cannot be negative.
+
+00:22:08.033 --> 00:22:12.008
+That makes each outer product positive semidefinite.
+
+00:22:12.208 --> 00:22:15.708
+Sums and averages preserve this property.
+
+00:22:15.908 --> 00:22:22.836
+Normalization by positive diagonal scales also preserves it; identity shrinkage adds a
+
+00:22:22.836 --> 00:22:25.333
+positive-definite contribution.
+
+00:22:26.133 --> 00:22:31.758
+Substitute D z as a new vector in the correlation quadratic form.
+
+00:22:31.958 --> 00:22:36.458
+The modeled portfolio variance is therefore nonnegative.
+
+00:22:36.658 --> 00:22:40.058
+This is an algebraic coherence guarantee.
+
+00:22:40.258 --> 00:22:47.130
+It does not guarantee that predicted variance is calibrated to future outcomes, or that a strategy
+
+00:22:47.130 --> 00:22:48.883
+using it will make money.
+
+00:22:51.200 --> 00:22:57.225
+The diagnostic fixes an equal-weight direction across Bitcoin, Ether and Solana.
+
+00:22:57.425 --> 00:23:00.825
+The scalar s controls total exposure.
+
+00:23:01.025 --> 00:23:06.712
+The nominal annual standard-deviation target is ten percent; the study uses
+
+00:23:06.712 --> 00:23:12.400
+square-root-of-three-hundred-sixty-five scaling to define the daily target.
+
+00:23:12.600 --> 00:23:18.875
+This is the chosen convention, not a guarantee about dependent future returns.
+
+00:23:19.675 --> 00:23:24.450
+Substitute w equals s b into portfolio variance.
+
+00:23:24.650 --> 00:23:28.175
+The scalar appears twice, giving s squared h.
+
+00:23:28.375 --> 00:23:33.100
+Taking the nonnegative square root yields s times square root h.
+
+00:23:33.300 --> 00:23:39.925
+To match daily risk tau without a cap, set this expression equal to tau and solve for s.
+
+00:23:42.233 --> 00:23:48.358
+The gross-exposure limit is one, and each asset’s exposure limit is one quarter.
+
+00:23:48.558 --> 00:23:53.583
+With an equal-third direction, each asset receives s over three.
+
+00:23:53.783 --> 00:24:00.333
+Requiring s over three to be at most one quarter gives s at most three quarters.
+
+00:24:00.533 --> 00:24:04.883
+This per-asset restriction is tighter than the gross limit.
+
+00:24:05.683 --> 00:24:11.158
+The feasible policy takes the smaller of the cap and the risk-target scale.
+
+00:24:11.358 --> 00:24:16.633
+As forecast variance grows, the inverse-square-root curve decreases.
+
+00:24:16.833 --> 00:24:19.833
+The flat part shows where the cap binds.
+
+00:24:20.033 --> 00:24:27.453
+This is an illustrative curve; the final historical forecast-scale caps did not bind in the tested
+
+00:24:27.453 --> 00:24:27.983
+sample.
+
+00:24:30.300 --> 00:24:33.950
+Define a normalized risk-target deviation.
+
+00:24:34.150 --> 00:24:41.437
+Here z is a nonnegative scalar variance argument, unrelated to the input vector in the other
+
+00:24:41.437 --> 00:24:42.150
+tutorial.
+
+00:24:42.350 --> 00:24:48.450
+The ratio compares predicted standard deviation at exposure s with the target.
+
+00:24:48.650 --> 00:24:54.700
+Subtracting one measures relative deviation; squaring penalizes either side.
+
+00:24:55.500 --> 00:25:02.350
+Differentiate the outer square, then multiply by the derivative of its inner linear expression.
+
+00:25:02.550 --> 00:25:09.250
+For positive z, the second derivative is positive, so the stationary point is the unique
+
+00:25:09.250 --> 00:25:10.925
+unconstrained minimum.
+
+00:25:11.125 --> 00:25:16.850
+Setting the first derivative to zero gives s equal to tau over square root z.
+
+00:25:17.650 --> 00:25:24.998
+If that point lies beyond the cap, the objective is decreasing over the entire feasible interval, so
+
+00:25:24.998 --> 00:25:27.350
+the upper endpoint minimizes it.
+
+00:25:27.550 --> 00:25:34.955
+If z is zero, the objective is one for every feasible s; the evaluator chooses the cap as a
+
+00:25:34.955 --> 00:25:35.850
+convention.
+
+00:25:36.050 --> 00:25:40.175
+Forecasts themselves are required to be positive.
+
+00:25:42.500 --> 00:25:49.875
+Ten percent divided by square root of three hundred sixty-five is about zero point zero zero five
+
+00:25:49.875 --> 00:25:51.700
+two three four two four.
+
+00:25:51.900 --> 00:25:59.749
+If basket forecast variance is zero point zero zero zero four, predicted basket standard deviation
+
+00:25:59.749 --> 00:26:00.950
+is two percent.
+
+00:26:01.150 --> 00:26:08.325
+Dividing the target by two percent gives total exposure about twenty-six point one seven percent.
+
+00:26:09.125 --> 00:26:14.625
+Each equal-weight asset receives about eight point seven two percent exposure.
+
+00:26:14.825 --> 00:26:22.200
+If predicted variance quadruples, standard deviation doubles, so the uncapped exposure halves.
+
+00:26:22.400 --> 00:26:26.850
+This example is arithmetic, not a recommended trade.
+
+00:26:27.050 --> 00:26:33.575
+We can now ask how a forecast-induced action performs against the later realized proxy.
+
+00:26:35.900 --> 00:26:41.200
+At decision time the policy knows forecast h and uses s of h.
+
+00:26:41.400 --> 00:26:46.625
+After the day ends, the evaluator observes realized proxy y.
+
+00:26:46.825 --> 00:26:53.852
+It compares the incurred objective with the minimum objective achievable at the same bounds if y had
+
+00:26:53.852 --> 00:26:54.625
+been known.
+
+00:26:54.825 --> 00:26:59.325
+Subtracting that minimum gives nonnegative excess loss.
+
+00:27:00.125 --> 00:27:07.100
+The hindsight reference is not a deployable oracle and is never used to place the current order.
+
+00:27:07.300 --> 00:27:14.633
+This is excess realized-proxy risk-target loss, not missed trading profit or a dynamic value
+
+00:27:14.633 --> 00:27:15.350
+function.
+
+00:27:15.550 --> 00:27:22.000
+Cash receives objective one because zero exposure misses a positive risk target.
+
+00:27:22.200 --> 00:27:27.450
+The chosen evaluation objective determines what counts as good.
+
+00:27:29.767 --> 00:27:36.792
+When neither the forecast nor hindsight scale is capped, the hindsight target deviation is zero.
+
+00:27:36.992 --> 00:27:44.698
+Substituting the forecast scale into the realized objective gives square root of y over h, minus
+
+00:27:44.698 --> 00:27:45.742
+one, squared.
+
+00:27:45.942 --> 00:27:52.242
+Normalized QLIKE uses a different function of the same variance ratio.
+
+00:27:53.042 --> 00:27:59.017
+If the realized proxy is four times the forecast, its square-root ratio is two.
+
+00:27:59.217 --> 00:28:02.117
+Decision loss is therefore one.
+
+00:28:02.317 --> 00:28:08.442
+QLIKE is four minus log four minus one, about one point six one four.
+
+00:28:08.642 --> 00:28:12.667
+Neither value is a return or a currency amount.
+
+00:28:12.867 --> 00:28:15.517
+They summarize different errors.
+
+00:28:16.317 --> 00:28:21.042
+Substitute u squared for y over h and expand the square.
+
+00:28:21.242 --> 00:28:29.068
+The difference becomes twice u minus one minus log u, which is nonnegative because log u is at most
+
+00:28:29.068 --> 00:28:30.017
+u minus one.
+
+00:28:30.217 --> 00:28:37.742
+This pointwise inequality between two losses does not make their rankings across models identical.
+
+00:28:37.942 --> 00:28:42.542
+Caps can also make different forecasts yield the same action.
+
+00:28:44.867 --> 00:28:48.417
+There is a further limitation worth deriving.
+
+00:28:48.617 --> 00:28:52.267
+Expand the square before taking expectation.
+
+00:28:52.467 --> 00:28:59.767
+For a fixed exposure s and a random future proxy Y, linearity moves the constants outside.
+
+00:28:59.967 --> 00:29:04.992
+The result contains both the mean of Y and the mean of square root Y.
+
+00:29:05.192 --> 00:29:08.417
+These are different statistical objects.
+
+00:29:09.217 --> 00:29:14.517
+Differentiate this expected objective and set its derivative to zero.
+
+00:29:14.717 --> 00:29:22.753
+When mean Y is positive, the unconstrained optimum is tau times mean square root Y divided by mean
+
+00:29:22.753 --> 00:29:22.917
+Y.
+
+00:29:23.117 --> 00:29:30.492
+A mean variance forecast plugged into the earlier rule need not minimize this expected objective.
+
+00:29:30.692 --> 00:29:33.767
+The finite cap must also be applied.
+
+00:29:33.967 --> 00:29:38.567
+We are not claiming a universally optimal decision rule.
+
+00:29:40.867 --> 00:29:46.117
+The separate operational replay does not keep equal relative weights.
+
+00:29:46.317 --> 00:29:49.792
+It starts with inverse-volatility scores.
+
+00:29:49.992 --> 00:29:55.267
+An asset with lower forecast volatility receives a larger score.
+
+00:29:55.467 --> 00:30:01.017
+Normalizing those scores gives a direction u whose entries sum to one.
+
+00:30:01.217 --> 00:30:07.042
+Changing a forecast can now alter both the direction and the total exposure.
+
+00:30:07.842 --> 00:30:14.522
+The allocator scales that direction toward the risk target, clips individual components to one
+
+00:30:14.522 --> 00:30:19.142
+quarter, then rechecks forecast risk and scales down if required.
+
+00:30:19.342 --> 00:30:23.042
+That is different from the fixed-basket diagnostic.
+
+00:30:23.242 --> 00:30:31.222
+Its account returns, fees and funding cannot be substituted into the diagnostic’s log-return basket
+
+00:30:31.222 --> 00:30:31.867
+formula.
+
+00:30:34.200 --> 00:30:40.450
+The account state includes cash, signed positions, entry prices and pending orders.
+
+00:30:40.650 --> 00:30:45.275
+Equity equals cash plus unrealized profit at current marks.
+
+00:30:45.475 --> 00:30:50.550
+A mark values a position; a fill price records a transaction.
+
+00:30:50.750 --> 00:30:55.650
+They need not be the same observation or arrive at the same time.
+
+00:30:56.450 --> 00:31:04.135
+An independent inventory cashbook records a fill by subtracting quantity change times fill price and
+
+00:31:04.135 --> 00:31:04.750
+the fee.
+
+00:31:04.950 --> 00:31:08.425
+Add marked inventory to recover equity.
+
+00:31:08.625 --> 00:31:12.450
+Both accounting representations should reconcile.
+
+00:31:12.650 --> 00:31:19.908
+Buying one unit at one hundred with a one-unit fee, then marking it at one hundred two, gains one
+
+00:31:19.908 --> 00:31:23.425
+unit of equity net of that fee, before funding.
+
+00:31:25.733 --> 00:31:32.767
+Funding uses the signed position immediately before its effective time, the funding mark and the
+
+00:31:32.767 --> 00:31:33.133
+rate.
+
+00:31:33.333 --> 00:31:40.608
+A positive-rate long position pays under this convention; a short position has the opposite sign.
+
+00:31:40.808 --> 00:31:43.158
+Event ordering matters.
+
+00:31:43.358 --> 00:31:49.383
+Using a position that only exists after the event would charge the wrong account state.
+
+00:31:50.183 --> 00:31:57.789
+The replay uses dated rule evidence, rounding and minimums, later hourly trade opens with adverse
+
+00:31:57.789 --> 00:32:00.533
+slippage, native marks and funding.
+
+00:32:00.733 --> 00:32:08.201
+It assumes executable full quantity at that hourly open and has incomplete historical execution
+
+00:32:08.201 --> 00:32:09.458
+rules and depth.
+
+00:32:09.658 --> 00:32:16.789
+Accounts continue through the year without daily resets; residual inventory remains marked at the
+
+00:32:16.789 --> 00:32:17.083
+end.
+
+00:32:17.283 --> 00:32:22.508
+This is a research approximation, not a live execution result.
+
+00:32:24.833 --> 00:32:32.282
+The final study uses frozen Bitcoin, Ether and Solana perpetual forecasts from calendar twenty
+
+00:32:32.282 --> 00:32:33.233
+twenty-five.
+
+00:32:33.433 --> 00:32:38.433
+All three hundred sixty-five days remain in account chronology.
+
+00:32:38.633 --> 00:32:44.733
+The first day lacks the required mature covariance history, so every arm holds.
+
+00:32:44.933 --> 00:32:52.046
+This leaves three hundred sixty-four joint diagnostic dates and one thousand ninety-two marginal
+
+00:32:52.046 --> 00:32:53.083
+forecast rows.
+
+00:32:53.883 --> 00:33:00.933
+The account replay compares six models at two declared cost levels, with one shared cash control.
+
+00:33:01.133 --> 00:33:04.383
+All begin at ten thousand USDT.
+
+00:33:04.583 --> 00:33:11.433
+Dates are reused development evidence, not a newly opened untouched confirmation sample.
+
+00:33:11.633 --> 00:33:19.112
+Existing predictions and fixed policies are restored; the final paper stage does not refit or search
+
+00:33:19.112 --> 00:33:20.608
+for a better result.
+
+00:33:22.933 --> 00:33:28.833
+Subtract the direct-context loss from the soft-router loss on each matched date.
+
+00:33:29.033 --> 00:33:32.458
+Negative differences favor soft routing.
+
+00:33:32.658 --> 00:33:38.708
+Comparing the same dates reduces confounding from which market days are included.
+
+00:33:38.908 --> 00:33:46.634
+Nearby days can remain dependent, so treating all dates as independent draws would give a misleading
+
+00:33:46.634 --> 00:33:48.333
+precision calculation.
+
+00:33:49.133 --> 00:33:56.182
+The frozen analysis resamples fourteen-day calendar blocks, with two thousand bootstrap draws and
+
+00:33:56.182 --> 00:33:59.233
+seven- and twenty-eight-day sensitivities.
+
+00:33:59.433 --> 00:34:02.408
+The reported interval spans zero.
+
+00:34:02.608 --> 00:34:07.933
+It does not establish superiority, and it does not establish equivalence.
+
+00:34:08.133 --> 00:34:15.158
+No favorable window or new practical threshold was selected after seeing these results.
+
+00:34:17.467 --> 00:34:24.630
+Soft routing has the lowest marginal forecast point loss among the six final models on the matched
+
+00:34:24.630 --> 00:34:25.142
+sample.
+
+00:34:25.342 --> 00:34:27.967
+That is a descriptive ranking.
+
+00:34:28.167 --> 00:34:36.317
+Pooled HAR, however, has the lowest basket QLIKE and the lowest mean excess risk-target loss.
+
+00:34:36.517 --> 00:34:42.417
+Aggregation and the decision objective change what counts as a better forecast.
+
+00:34:43.217 --> 00:34:50.526
+The forecast-scale cap never binds in these historical diagnostics, so cap saturation is not the
+
+00:34:50.526 --> 00:34:53.267
+explanation for the observed result.
+
+00:34:53.467 --> 00:34:59.117
+The paper offers plausible alternatives but does not causally isolate them.
+
+00:34:59.317 --> 00:35:06.557
+A result that a mathematical fixture can produce is not automatically the cause of an empirical
+
+00:35:06.557 --> 00:35:07.167
+pattern.
+
+00:35:09.467 --> 00:35:16.793
+At base costs, the soft-router account ends at nine thousand eight hundred three point three seven
+
+00:35:16.793 --> 00:35:17.167
+USDT.
+
+00:35:17.367 --> 00:35:23.874
+Direct context ends at nine thousand eight hundred twenty point three three, and pooled HAR at nine
+
+00:35:23.874 --> 00:35:27.292
+thousand eight hundred eighty-four point three four.
+
+00:35:27.492 --> 00:35:30.017
+Cash stays at ten thousand.
+
+00:35:30.217 --> 00:35:34.042
+These are saved historical simulation outcomes.
+
+00:35:34.842 --> 00:35:39.492
+Every risky model loses money under both cost settings.
+
+00:35:39.692 --> 00:35:47.361
+A risk forecast is not an expected-return model, and the fixed long-only policy supplies no proven
+
+00:35:47.361 --> 00:35:48.692
+directional edge.
+
+00:35:48.892 --> 00:35:55.517
+Lower forecast loss, lower realized risk and better account profit are different claims.
+
+00:35:55.717 --> 00:36:02.692
+Cost stress also changes later account-dependent orders, not just a final cash deduction.
+
+00:36:05.000 --> 00:36:12.143
+The project implements a shared forecast, independent trainable residual experts, a learned gate,
+
+00:36:12.143 --> 00:36:18.550
+sparse top-one prediction and a path into independently reconciled account bookkeeping.
+
+00:36:18.750 --> 00:36:23.750
+Constructed synthetic worlds show some useful specialization.
+
+00:36:23.950 --> 00:36:30.864
+Those are real capabilities and findings, even though the primary financial routing increment
+
+00:36:30.864 --> 00:36:32.425
+remains inconclusive.
+
+00:36:33.225 --> 00:36:40.325
+The controlled state is the account, while market observations are exogenous inputs; this is not an
+
+00:36:40.325 --> 00:36:43.050
+action-conditioned market world model.
+
+00:36:43.250 --> 00:36:50.706
+Periodic refits do not establish continual retention, and this one-step risk policy is not a
+
+00:36:50.706 --> 00:36:53.300
+multi-period optimal controller.
+
+00:36:53.500 --> 00:37:00.425
+The tutorial’s purpose is to let you understand, calculate and critique the completed study.
+
+00:37:00.625 --> 00:37:07.325
+The transcript links the paper, source evidence, limitations and reproduction instructions.
