@@ -28,7 +28,7 @@
 
 ## Watch the full ground-up tutorial
 
-https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/full-tutorial.mp4
+https://github.com/user-attachments/assets/c4749474-2ecd-49bb-992e-ddb8fdfbfa6c
 
 **37:09 · 9 chapters · Michael narration · Manim animation · English captions.** Follow the synthetic data construction, model architecture, mathematical derivations and completed results step by step. Worked examples and measured findings are labeled separately.
 
