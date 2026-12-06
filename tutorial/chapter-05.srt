@@ -7,225 +7,245 @@ The synthetic benchmark is separate from the market data.
 It creates two artificial assets and five hundred twelve daily origins.
 
 3
-00:00:10,725 --> 00:00:17,775
-In the basic family, the hidden regime changes in thirty-two-day blocks, with an asset offset.
+00:00:10,725 --> 00:00:14,212
+In the basic family, the hidden regime changes
 
 4
+00:00:14,212 --> 00:00:17,775
+in thirty-two-day blocks, with an asset offset.
+
+5
 00:00:17,975 --> 00:00:21,400
 This schedule is known to the evaluator.
 
-5
+6
 00:00:21,600 --> 00:00:25,425
 The learner is not handed the true regime label.
 
-6
-00:00:26,225 --> 00:00:33,475
-For each observation, sample two Gaussian variables with standard deviation zero point seven.
-
 7
+00:00:26,225 --> 00:00:29,456
+For each observation, sample two Gaussian
+
+8
+00:00:29,456 --> 00:00:33,475
+variables with standard deviation zero point seven.
+
+9
 00:00:33,675 --> 00:00:38,950
 Create a noisy visible clue around the regime index minus one.
 
-8
+10
 00:00:39,150 --> 00:00:45,150
 The clue is correlated with the hidden regime but does not identify it perfectly.
 
-9
-00:00:45,350 --> 00:00:51,950
-This is a controlled way to ask whether observable context can help choose useful corrections.
+11
+00:00:45,350 --> 00:00:48,898
+This is a controlled way to ask whether observable
 
-10
+12
+00:00:48,898 --> 00:00:51,950
+context can help choose useful corrections.
+
+13
 00:00:54,267 --> 00:01:00,217
 The three synthetic feature values are built from those draws and the noisy clue.
 
-11
+14
 00:01:00,417 --> 00:01:06,142
 They are constructed feature inputs, not extracted hourly market prices.
 
-12
+15
 00:01:06,342 --> 00:01:11,417
 Their negative scale is appropriate for log-variance-like quantities.
 
-13
+16
 00:01:11,617 --> 00:01:18,192
 The study’s feature processing and router then use the permitted observable information.
 
-14
-00:01:18,992 --> 00:01:25,967
-The generator defines a shared log-variance component s and a regime-dependent correction d.
+17
+00:01:18,992 --> 00:01:22,288
+The generator defines a shared log-variance
 
-15
+18
+00:01:22,288 --> 00:01:25,967
+component s and a regime-dependent correction d.
+
+19
 00:01:26,167 --> 00:01:32,267
 The regime biases are negative zero point six, zero, and zero point six.
 
-16
+20
 00:01:32,467 --> 00:01:39,042
 The slopes are negative zero point nine, zero point eight, and negative zero point nine.
 
-17
+21
 00:01:39,242 --> 00:01:44,667
 Exponentiating s plus d produces the hidden positive variance.
 
-18
-00:01:45,467 --> 00:01:52,728
-The observed target is noisy: multiply hidden variance by a Gamma draw with shape twelve and scale
+22
+00:01:45,467 --> 00:01:49,468
+The observed target is noisy: multiply hidden variance
 
-19
-00:01:52,728 --> 00:01:53,617
-one twelfth.
+23
+00:01:49,468 --> 00:01:53,617
+by a Gamma draw with shape twelve and scale one twelfth.
 
-20
+24
 00:01:53,817 --> 00:01:59,767
 A Gamma variable has mean shape times scale and variance shape times scale squared.
 
-21
+25
 00:01:59,967 --> 00:02:03,742
 Here its mean is one and variance one twelfth.
 
-22
-00:02:03,942 --> 00:02:11,066
-Conditional on the features and hidden regime, the observed target has mean v star but is not
+26
+00:02:03,942 --> 00:02:07,772
+Conditional on the features and hidden regime, the
 
-23
-00:02:11,066 --> 00:02:12,292
-identical to it.
+27
+00:02:07,772 --> 00:02:12,292
+observed target has mean v star but is not identical to it.
 
-24
+28
 00:02:14,600 --> 00:02:20,200
 Choose illustrative values, not an archived experimental observation.
 
-25
+29
 00:02:20,400 --> 00:02:27,075
 Regime one and noise zero point zero five give visible clue zero point zero five.
 
-26
-00:02:27,275 --> 00:02:35,240
-Then x one is negative six point eight, x two is negative seven point one, and x zero is negative
+30
+00:02:27,275 --> 00:02:32,448
+Then x one is negative six point eight, x two is negative seven
 
-27
-00:02:35,240 --> 00:02:37,375
-six point seven four five.
+31
+00:02:32,448 --> 00:02:37,375
+point one, and x zero is negative six point seven four five.
 
-28
+32
 00:02:38,175 --> 00:02:42,725
 Substitute the same values into the shared log component.
 
-29
-00:02:42,925 --> 00:02:50,821
-Negative six point seven plus zero point zero seven minus zero point zero one five gives negative
+33
+00:02:42,925 --> 00:02:47,972
+Negative six point seven plus zero point zero seven minus zero
 
-30
-00:02:50,821 --> 00:02:52,775
-six point six four five.
+34
+00:02:47,972 --> 00:02:52,775
+point zero one five gives negative six point six four five.
 
-31
+35
 00:02:52,975 --> 00:02:57,575
 The regime-one correction is negative zero point zero eight.
 
-32
+36
 00:02:57,775 --> 00:03:02,150
 Add them and exponentiate to obtain the hidden variance.
 
-33
-00:03:02,950 --> 00:03:10,665
-If the illustrative Gamma realization is one point one, the target is one point one times the latent
+37
+00:03:02,950 --> 00:03:09,353
+If the illustrative Gamma realization is one point one, the target is one point one
 
-34
-00:03:10,665 --> 00:03:15,525
-variance, approximately zero point zero zero one three two one.
+38
+00:03:09,353 --> 00:03:15,525
+times the latent variance, approximately zero point zero zero one three two one.
 
-35
+39
 00:03:15,725 --> 00:03:20,900
 The training row contains observable features and the delayed target.
 
-36
+40
 00:03:21,100 --> 00:03:27,775
 The true regime and oracle variance are for evaluation, not privileged router inputs.
 
-37
+41
 00:03:30,100 --> 00:03:35,850
 The separable family creates corrections aligned with observable regime clues.
 
-38
-00:03:36,050 --> 00:03:43,300
-The redundant family removes the correction entirely, testing whether experts are unnecessary.
+42
+00:03:36,050 --> 00:03:39,402
+The redundant family removes the correction
 
-39
-00:03:43,500 --> 00:03:51,127
-The stationary family replaces regime-dependent correction with zero point six times tanh of u, a
+43
+00:03:39,402 --> 00:03:43,300
+entirely, testing whether experts are unnecessary.
 
-40
-00:03:51,127 --> 00:03:57,025
-smooth nonlinearity that does not require meaningful regime specialization.
+44
+00:03:43,500 --> 00:03:50,105
+The stationary family replaces regime-dependent correction with zero point six times
 
-41
+45
+00:03:50,105 --> 00:03:57,025
+tanh of u, a smooth nonlinearity that does not require meaningful regime specialization.
+
+46
 00:03:57,825 --> 00:04:01,675
 The rare family makes the third regime infrequent.
 
-42
+47
 00:04:01,875 --> 00:04:09,050
 The misleading family removes context for an interval and later reverses the visible clue.
 
-43
-00:04:09,250 --> 00:04:15,797
-The recurrence family blends neighboring corrections over time and reverses the correction during
+48
+00:04:09,250 --> 00:04:13,098
+The recurrence family blends neighboring corrections over
 
-44
-00:04:15,797 --> 00:04:16,675
-one interval.
+49
+00:04:13,098 --> 00:04:16,675
+time and reverses the correction during one interval.
 
-45
+50
 00:04:16,875 --> 00:04:21,250
 Eight generator seeds per family give forty-eight cases.
 
-46
-00:04:21,450 --> 00:04:28,771
-These deliberate constructions test mechanisms; they are not evidence about actual cryptocurrency
+51
+00:04:21,450 --> 00:04:25,375
+These deliberate constructions test mechanisms; they
 
-47
-00:04:28,771 --> 00:04:29,375
-returns.
+52
+00:04:25,375 --> 00:04:29,375
+are not evidence about actual cryptocurrency returns.
 
-48
+53
 00:04:31,700 --> 00:04:36,825
 Soft routing learned the separable positive control in all eight seeds.
 
-49
-00:04:37,025 --> 00:04:45,073
-Its mean normalized QLIKE there was about zero point zero seven six eight, compared with zero point
+54
+00:04:37,025 --> 00:04:43,041
+Its mean normalized QLIKE there was about zero point zero seven six eight,
 
-50
-00:04:45,073 --> 00:04:48,325
-zero eight one three for direct context.
+55
+00:04:43,041 --> 00:04:48,325
+compared with zero point zero eight one three for direct context.
 
-51
+56
 00:04:48,525 --> 00:04:52,850
 But a positive constructed case is only one test.
 
-52
+57
 00:04:53,050 --> 00:04:57,325
 The direct-context control won the rare-regime mean.
 
-53
-00:04:58,125 --> 00:05:05,323
-The recurrence family exposed harm under the expanding-refit procedure, and soft routing was worse
+58
+00:04:58,125 --> 00:05:02,532
+The recurrence family exposed harm under the expanding-refit
 
-54
-00:05:05,323 --> 00:05:07,600
-than direct context on average.
+59
+00:05:02,532 --> 00:05:07,600
+procedure, and soft routing was worse than direct context on average.
 
-55
-00:05:07,800 --> 00:05:15,061
-Top-one prediction was worse than soft routing in every family, despite executing fewer expert
+60
+00:05:07,800 --> 00:05:11,585
+Top-one prediction was worse than soft routing in
 
-56
-00:05:15,061 --> 00:05:15,525
-calls.
+61
+00:05:11,585 --> 00:05:15,525
+every family, despite executing fewer expert calls.
 
-57
+62
 00:05:15,725 --> 00:05:18,825
 All families remain in the evidence.
 
-58
+63
 00:05:19,025 --> 00:05:25,725
 We do not turn the favorable case into a universal specialization or retention claim.
