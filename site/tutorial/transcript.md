@@ -1,22 +1,22 @@
 # Financial Risk and Control — Ground-up tutorial
 
-Yuhao Li · Michael (Kokoro am_michael) · 37:09 · 9 chapters · 1080p / 30 fps
+Yuhao Li · Michael (Kokoro am_michael) · 47:01 · 9 chapters · 1080p / 30 fps
 
 An illustrated walkthrough of the completed study. Worked examples and schematic diagrams are explicitly distinguished from saved experimental evidence. No new experiments were run for this production.
 
-Captions use measured sentence boundaries; splits inside long sentences use proportional text timing rather than forced word alignment. The video includes burned captions and a selectable English subtitle track, with matching SRT and WebVTT files.
+Captions use measured sentence boundaries; balanced phrase chunks inside long sentences use proportional text timing rather than forced word alignment. The video includes burned captions and a selectable English subtitle track, with matching SRT and WebVTT files.
 
 ## Chapters
 
-- 0:00 — [From prediction to a financial decision](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-01.mp4)
-- 2:02 — [Prices, returns and the quantity we predict](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-02.mp4)
-- 5:27 — [The shared forecast and residual specialists](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-03.mp4)
-- 9:40 — [Forecast loss and how the router learns](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-04.mp4)
-- 13:49 — [Construct the synthetic financial worlds](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-05.mp4)
-- 19:16 — [From marginal variances to portfolio covariance](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-06.mp4)
-- 22:51 — [Derive the constrained risk decision](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-07.mp4)
-- 29:40 — [From a diagnostic to a continuous account](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-08.mp4)
-- 32:24 — [Read the historical evidence and its limits](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-05/chapter-09.mp4)
+- 0:00 — [From prediction to a financial decision](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-01.mp4)
+- 2:02 — [Prices, returns and the quantity we predict](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-02.mp4)
+- 5:27 — [The shared forecast and residual specialists](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-03.mp4)
+- 15:22 — [Forecast loss and how the router learns](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-04.mp4)
+- 20:52 — [Construct the synthetic financial worlds](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-05.mp4)
+- 26:19 — [From marginal variances to portfolio covariance](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-06.mp4)
+- 29:54 — [Derive the constrained risk decision](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-07.mp4)
+- 39:33 — [From a diagnostic to a continuous account](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-08.mp4)
+- 42:17 — [Read the historical evidence and its limits](https://github.com/HowardLiYH/financial-risk-control/releases/download/full-tutorial-2026-12-06-v2/chapter-09.mp4)
 
 ## 1. From prediction to a financial decision
 
@@ -144,7 +144,79 @@ $$
 
 Local HAR fits separate assets. The pooled baseline shares slopes and uses penalized asset intercepts. This lets several instruments contribute information about common relationships while retaining level differences. Training-only standardization, ridge regularization and residual smearing are part of the actual positive-forecast pipeline. Shared information is already a strong baseline before adding experts.
 
-### 6:29 — Correct the baseline in log-variance space
+### 6:29 — Calculate the three HAR summaries
+
+Worked illustration • not new market evidence
+
+$$
+L_{\rm latest}=0.0004;\quad6\text{ earlier values}=0.0001;\quad23\text{ older values}=0.0002
+$$
+
+Use thirty illustrative past daily-origin variance measurements. The latest is zero point zero zero zero four. The preceding six are each zero point zero zero zero one. The twenty-three before those are each zero point zero zero zero two. These windows overlap: the latest value belongs to all three averages.
+
+$$
+\overline L_1=0.0004,\quad\overline L_7=\frac{0.0004+6(0.0001)}7\approx0.000142857
+$$
+
+The one-day summary is simply the latest value. For seven days, add the latest value and the six preceding values, obtaining zero point zero zero one. Divide by seven. The result is about zero point zero zero zero one four two eight five seven.
+
+$$
+\overline L_{30}=\frac{0.001+23(0.0002)}{30}\approx0.000186667
+$$
+
+For thirty days, add the older twenty-three measurements to the same seven-day total. The sum is zero point zero zero five six. Divide by thirty. Only then take the natural logarithm of each average to obtain the three feature coordinates. This preserves the distinction between log of an average and average of logs.
+
+### 7:43 — From training statistics to a shared forecast
+
+Worked illustration • not new market evidence
+
+$$
+\widetilde x_j=(x_j-\mu_j)/\sigma_j,\quad x_j=-8,\ \mu_j=-9,\ \sigma_j=0.5\Rightarrow\widetilde x_j=2
+$$
+
+The model standardizes each logged feature using a mean and scale fitted on mature training data. Subtract the training mean, then divide by its training standard deviation. In this illustration, negative eight minus negative nine is one; dividing by one half gives two. Test observations never recompute these training statistics. A constant training feature uses a safe unit scale.
+
+$$
+m_{t,a}=\beta_0+\beta^\top\widetilde x_t+\alpha_a
+$$
+
+The pooled HAR model predicts log variance using common slopes beta and an asset-specific intercept adjustment alpha. Local HAR fits separate assets instead. The shared slopes let data from several assets inform the same relationship; the intercept allows a persistent level difference.
+
+$$
+\tfrac1n\sum_t(\log Y_t-m_{t,a})^2+0.01\|\beta\|^2+0.1\sum_a\alpha_a^2
+$$
+
+Ridge fitting minimizes mean squared log-target error plus quadratic penalties. The frozen implementation penalizes common slopes with zero point zero one and asset adjustments with zero point one; the global intercept is unpenalized. Squaring large coefficients makes them costly. This is a training objective, not an additional prediction-time term. A tiny positive floor is applied before taking logs of targets.
+
+$$
+\beta_0=-8.3,\ \beta=(0.2,0.1,-0.1),\quad\widetilde x=(2,0,1),\ \alpha_a=0:\quad m=-8
+$$
+
+For arithmetic, assume these fitted coefficients rather than estimating new ones. The slope contribution is zero point four plus zero minus zero point one. Add the intercept negative eight point three and the zero asset adjustment. The predicted log level is negative eight. We still need to explain the conversion back to positive variance.
+
+### 9:39 — Why exponentiation includes a smearing factor
+
+Worked illustration • not new market evidence
+
+$$
+\log Y=m+e\quad\Rightarrow\quad Y=e^m e^e
+$$
+
+A log-space residual e becomes a multiplicative factor after exponentiation. Even if residuals average to zero, their exponentials need not average to one. Exponentiating only the fitted log level therefore need not reproduce the arithmetic scale of the target.
+
+$$
+e_1=\log2,\ e_2=-\log2:\quad S=\tfrac12(e^{e_1}+e^{e_2})=\tfrac12(2+0.5)=1.25
+$$
+
+The implementation estimates a smearing factor from training residuals, with numerical clipping for extreme values. For two illustrative residuals, positive and negative log two, the residual mean is zero but the exponential mean is one point two five. This simple example explains why the correction is not automatically one.
+
+$$
+v^0=e^m S=e^{-8}(1.25)\approx0.00041933
+$$
+
+Multiply the exponentiated fitted log level by the training smearing factor. With our previous negative-eight log prediction, this gives approximately zero point zero zero zero four one nine three three. The implementation finally clips to its positive variance bounds. This empirical scale correction is not a guarantee of calibration under a changing distribution.
+
+### 10:57 — Correct the baseline in log-variance space
 
 Worked illustration • not new market evidence
 
@@ -160,7 +232,7 @@ $$
 
 The positive shared forecast is v zero. Add the mixture correction delta to its logarithm, then exponentiate. Algebraically this multiplies the baseline by exponential of delta. A correction of log two doubles the variance forecast. A correction of zero leaves it unchanged. The implementation also clips final log variance between log ten to the negative twelve and log ten.
 
-### 7:27 — A context-dependent weighted correction
+### 11:55 — A context-dependent weighted correction
 
 Worked illustration • not new market evidence
 
@@ -176,7 +248,29 @@ $$
 
 The experts contribute twelve parameters and the router thirty, for forty-two correction parameters. The common shared model is additional. The direct-context control uses forty-three correction parameters and the same information. Uniform experts have only twelve, so that is a smaller control. A fair comparison must state these differences, not merely count three boxes in a diagram.
 
-### 8:26 — Calculate one mixture forecast
+### 12:54 — Turn logits into actual gate weights
+
+Worked illustration • not new market evidence
+
+$$
+a=(\log6,\log3,\log1)\quad\Rightarrow\quad e^a=(6,3,1)
+$$
+
+A logit is a real score before normalization, not yet a probability. Choose three illustrative scores: log six, log three and log one. Exponentiating returns six, three and one. The trained context router supplies scores in practice; we choose these values only to make the arithmetic transparent.
+
+$$
+Z=6+3+1=10,\qquad g=(6/10,3/10,1/10)=(0.6,0.3,0.1)
+$$
+
+Add the three positive values to obtain the normalizing total ten. Divide each value by ten. The resulting weights are positive and sum to one. Adding the same constant to every logit changes neither weight because the common exponential factor cancels. Subtracting the largest logit is the implementation’s numerically stable version of that identity.
+
+$$
+\delta=0.6\rho_0+0.3\rho_1+0.1\rho_2
+$$
+
+These are the weights used in the next worked correction. All three residual heads contribute to this soft mixture. A large weight means a large coefficient in this combination; useful economic specialization still requires comparative evidence.
+
+### 14:08 — Calculate one mixture forecast
 
 Worked illustration • not new market evidence
 
@@ -203,7 +297,7 @@ Notice the separate roles of the exponential and square root. The exponential co
 
 Source: Paper §3.2–3.3; QLIKE and complete-path derivatives
 
-### 9:40 — Why use QLIKE?
+### 15:22 — Why use QLIKE?
 
 Worked illustration • not new market evidence
 
@@ -219,7 +313,29 @@ $$
 
 For positive realized targets we can subtract the target-dependent constant log y plus one. This gives normalized QLIKE, which is zero when v equals y and nonnegative otherwise. Subtracting a common target-only constant preserves rankings on the same observations. At zero targets the normalized expression is undefined, so absolute QLIKE is required.
 
-### 10:40 — Differentiate in log-variance space
+### 16:22 — Plot the normalized loss in ratio coordinates
+
+Worked illustration • not new market evidence
+
+$$
+\ell(v,y)-(\log y+1)=\log v-\log y+y/v-1
+$$
+
+For a fixed positive target y, subtract log y plus one from absolute QLIKE. The subtraction depends on the outcome, not the forecast, so it preserves forecast comparisons on the same observations. Use log v minus log y equals negative log of y over v.
+
+$$
+r=y/v>0,\quad Q=r-\log r-1,\quad Q(1)=0
+$$
+
+Now the horizontal axis is the dimensionless ratio r, realized variance divided by forecast variance. This blue curve is normalized QLIKE, not absolute QLIKE. At ratio one, log one is zero and the loss is zero. The derivative one minus one over r changes sign there, giving the minimum.
+
+$$
+r=4:\quad Q=4-\log4-1\approx1.614
+$$
+
+At ratio four, the normalized loss is about one point six one four. The dot marks exactly that ratio. We will introduce the separate decision-loss curve only after deriving the portfolio decision later in the tutorial.
+
+### 17:29 — Differentiate in log-variance space
 
 Worked illustration • not new market evidence
 
@@ -235,7 +351,7 @@ $$
 
 If the observed target is larger than the forecast, this derivative is negative. A descent step can therefore increase log variance. If the target is smaller, the derivative is positive and descent can decrease it. This is a gradient for the realized training example, not proof that its noisy target equals the true conditional variance.
 
-### 11:31 — Derive the gate derivative
+### 18:20 — Derive the gate derivative
 
 Worked illustration • not new market evidence
 
@@ -257,7 +373,7 @@ $$
 
 Finally use the chain rule through log variance, the mixture and the linear logit. The derivative of u j transpose context is the context vector. These formulas apply away from final clipping. The actual implementation also handles clipping derivatives, batch averaging, regularization and gradient clipping.
 
-### 12:45 — Training details that affect the comparison
+### 19:35 — Training details that affect the comparison
 
 Worked illustration • not new market evidence
 
@@ -271,14 +387,14 @@ $$
 300\text{ Adam steps};\quad\text{three retained seeds};\quad\text{monthly refits}
 $$
 
-The original model study used three hundred full-batch Adam steps with the frozen settings and retained three initialization seeds. Their variance predictions are averaged, not selected for favorable outcomes. The final forecast-to-control study restores these predictions without fitting again. Monthly refitting is not evidence that old capabilities survive continual learning. Dense training evaluates all experts; sparse top-one inference is a separate capability.
+The original model study used three hundred full-batch Adam steps with the frozen settings and retained three initialization seeds. Their variance predictions are averaged, not selected for favorable outcomes. The final forecast-to-control study restores these predictions without fitting again. Monthly refitting describes the historical market study. The synthetic generator study instead refits every sixty-four origins after its one-hundred-twenty-eight-origin warmup. Neither schedule is evidence that old capabilities survive continual learning. Dense training evaluates all experts; sparse top-one inference is a separate capability.
 
 
 ## 5. Construct the synthetic financial worlds
 
 Source: moe_research/synthetic.py; MR synthetic protocol and results
 
-### 13:49 — Known hidden regimes, noisy observable clues
+### 20:52 — Known hidden regimes, noisy observable clues
 
 Worked illustration • not new market evidence
 
@@ -294,7 +410,7 @@ $$
 
 For each observation, sample two Gaussian variables with standard deviation zero point seven. Create a noisy visible clue around the regime index minus one. The clue is correlated with the hidden regime but does not identify it perfectly. This is a controlled way to ask whether observable context can help choose useful corrections.
 
-### 14:43 — Build the features and latent variance
+### 21:46 — Build the features and latent variance
 
 Worked illustration • not new market evidence
 
@@ -316,7 +432,7 @@ $$
 
 The observed target is noisy: multiply hidden variance by a Gamma draw with shape twelve and scale one twelfth. A Gamma variable has mean shape times scale and variance shape times scale squared. Here its mean is one and variance one twelfth. Conditional on the features and hidden regime, the observed target has mean v star but is not identical to it.
 
-### 16:03 — A complete synthetic numerical example
+### 23:06 — A complete synthetic numerical example
 
 Worked illustration • not new market evidence
 
@@ -338,7 +454,7 @@ $$
 
 If the illustrative Gamma realization is one point one, the target is one point one times the latent variance, approximately zero point zero zero one three two one. The training row contains observable features and the delayed target. The true regime and oracle variance are for evaluation, not privileged router inputs.
 
-### 17:18 — Six families ask different questions
+### 24:21 — Six families ask different questions
 
 Worked illustration • not new market evidence
 
@@ -354,7 +470,7 @@ $$
 
 The rare family makes the third regime infrequent. The misleading family removes context for an interval and later reverses the visible clue. The recurrence family blends neighboring corrections over time and reverses the correction during one interval. Eight generator seeds per family give forty-eight cases. These deliberate constructions test mechanisms; they are not evidence about actual cryptocurrency returns.
 
-### 18:20 — What the synthetic controls showed
+### 25:23 — What the synthetic controls showed
 
 Saved synthetic means • lower normalized QLIKE is better
 
@@ -375,7 +491,7 @@ The recurrence family exposed harm under the expanding-refit procedure, and soft
 
 Source: Paper §4.1; common causal covariance estimator
 
-### 19:16 — Why three variances are not enough
+### 26:19 — Why three variances are not enough
 
 Worked illustration • not new market evidence
 
@@ -391,7 +507,7 @@ $$
 
 A covariance matrix places variances on its diagonal and pairwise covariances off the diagonal. The quadratic form b transpose Sigma b expands into all weighted variance and covariance terms. Here b is a three-entry portfolio direction, Sigma is three by three, and h is one scalar predicted basket variance.
 
-### 20:10 — Calculate the effect of correlation
+### 27:13 — Calculate the effect of correlation
 
 Worked illustration • not new market evidence
 
@@ -407,7 +523,7 @@ $$
 
 At correlation one half, covariance becomes one half times zero point zero two times zero point zero two, which is zero point zero zero zero two. The cross term adds zero point zero zero zero one to the basket variance. Portfolio volatility rises from about one point four one four percent to one point seven three two percent. This is why dependence matters.
 
-### 21:03 — Build one common correlation estimate
+### 28:06 — Build one common correlation estimate
 
 Worked illustration • not new market evidence
 
@@ -423,7 +539,7 @@ $$
 
 Normalize the averaged covariance into correlation, then shrink twenty percent toward the identity. Each candidate supplies its own standard deviations through the diagonal matrix D, while all candidates use the same R and eligibility. This separates marginal forecast differences from a changing correlation-estimation method.
 
-### 22:01 — Why this produces nonnegative quadratic risk
+### 29:04 — Why this produces nonnegative quadratic risk
 
 Worked illustration • not new market evidence
 
@@ -444,7 +560,7 @@ Substitute D z as a new vector in the correlation quadratic form. The modeled po
 
 Source: Paper §4.2; fixed-direction diagnostic, not dynamic optimal control
 
-### 22:51 — Choose a direction, then choose its scale
+### 29:54 — Choose a direction, then choose its scale
 
 Worked illustration • not new market evidence
 
@@ -460,7 +576,7 @@ $$
 
 Substitute w equals s b into portfolio variance. The scalar appears twice, giving s squared h. Taking the nonnegative square root yields s times square root h. To match daily risk tau without a cap, set this expression equal to tau and solve for s.
 
-### 23:42 — Where does the cap of 0.75 come from?
+### 30:45 — Where does the cap of 0.75 come from?
 
 Worked illustration • not new market evidence
 
@@ -476,7 +592,7 @@ $$
 
 The feasible policy takes the smaller of the cap and the risk-target scale. As forecast variance grows, the inverse-square-root curve decreases. The flat part shows where the cap binds. This is an illustrative curve; the final historical forecast-scale caps did not bind in the tested sample.
 
-### 24:30 — Derive the policy as a minimizer
+### 31:33 — Derive the policy as a minimizer
 
 Worked illustration • not new market evidence
 
@@ -498,7 +614,7 @@ $$
 
 If that point lies beyond the cap, the objective is decreasing over the entire feasible interval, so the upper endpoint minimizes it. If z is zero, the objective is one for every feasible s; the evaluator chooses the cap as a convention. Forecasts themselves are required to be positive.
 
-### 25:42 — Compute an exposure by hand
+### 32:45 — Compute an exposure by hand
 
 Worked illustration • not new market evidence
 
@@ -509,12 +625,18 @@ $$
 Ten percent divided by square root of three hundred sixty-five is about zero point zero zero five two three four two four. If basket forecast variance is zero point zero zero zero four, predicted basket standard deviation is two percent. Dividing the target by two percent gives total exposure about twenty-six point one seven percent.
 
 $$
-w_i=s/3\approx0.087237,\quad h\mapsto4h\Rightarrow s\mapsto s/2
+w_i=s/3\approx0.087237\quad(h=0.0004)
 $$
 
-Each equal-weight asset receives about eight point seven two percent exposure. If predicted variance quadruples, standard deviation doubles, so the uncapped exposure halves. This example is arithmetic, not a recommended trade. We can now ask how a forecast-induced action performs against the later realized proxy.
+Each equal-weight asset receives one third of the total exposure. Divide zero point two six one seven one two by three to obtain about zero point zero eight seven two three seven, or eight point seven two percent. The diagram still uses the original basket variance, zero point zero zero zero four.
 
-### 26:35 — An evaluator can use hindsight; the policy cannot
+$$
+h^\prime=4h=0.0016,\quad s^\prime=\frac{s}{2}\approx0.130856
+$$
+
+Now quadruple the predicted variance. Standard deviation doubles, so the uncapped total exposure halves. The point moves to variance zero point zero zero one six and exposure zero point one three zero eight five six. This is a mathematical illustration, not an empirical account outcome. We can now evaluate a forecast-induced action against the later realized proxy.
+
+### 34:08 — An evaluator can use hindsight; the policy cannot
 
 Worked illustration • not new market evidence
 
@@ -530,7 +652,7 @@ $$
 
 The hindsight reference is not a deployable oracle and is never used to place the current order. This is excess realized-proxy risk-target loss, not missed trading profit or a dynamic value function. Cash receives objective one because zero exposure misses a positive risk target. The chosen evaluation objective determines what counts as good.
 
-### 27:29 — Forecast loss and decision loss are different
+### 35:02 — Forecast loss and decision loss are different
 
 Worked illustration • not new market evidence
 
@@ -552,7 +674,7 @@ $$
 
 Substitute u squared for y over h and expand the square. The difference becomes twice u minus one minus log u, which is nonnegative because log u is at most u minus one. This pointwise inequality between two losses does not make their rankings across models identical. Caps can also make different forecasts yield the same action.
 
-### 28:44 — The subtle expectation distinction
+### 36:17 — The subtle expectation distinction
 
 Worked illustration • not new market evidence
 
@@ -563,17 +685,57 @@ $$
 There is a further limitation worth deriving. Expand the square before taking expectation. For a fixed exposure s and a random future proxy Y, linearity moves the constants outside. The result contains both the mean of Y and the mean of square root Y. These are different statistical objects.
 
 $$
+\frac{d}{ds}\mathbb E[J(s;Y)]=\frac{2s\mathbb E[Y]}{\tau^2}-\frac{2\mathbb E[\sqrt Y]}\tau
+$$
+
+While differentiating with respect to s, the distribution of Y is held fixed. The derivative of s squared is two s, and the derivative of the linear term removes s. The expectation of Y and the expectation of square root Y are constants in this derivative.
+
+$$
+0=\frac{2s\mathbb E[Y]}{\tau^2}-\frac{2\mathbb E[\sqrt Y]}\tau\quad\Rightarrow\quad s\mathbb E[Y]=\tau\mathbb E[\sqrt Y]
+$$
+
+Set the derivative to zero. Move the second term to the other side, multiply both sides by tau squared, and divide by two. The second derivative is two times mean Y divided by tau squared, which is positive when mean Y is positive. Thus the stationary point is the unique unconstrained minimum.
+
+$$
 s_{\rm expected}=\frac{\tau\mathbb E[\sqrt Y]}{\mathbb E[Y]}\ne\frac{\tau}{\sqrt{\mathbb E[Y]}}\ \text{in general}
 $$
 
 Differentiate this expected objective and set its derivative to zero. When mean Y is positive, the unconstrained optimum is tau times mean square root Y divided by mean Y. A mean variance forecast plugged into the earlier rule need not minimize this expected objective. The finite cap must also be applied. We are not claiming a universally optimal decision rule.
+
+### 37:58 — A two-outcome expectation calculation
+
+Worked illustration • not new market evidence
+
+$$
+P(Y=0.0001)=P(Y=0.0009)=1/2
+$$
+
+Consider an illustrative random variance proxy with two equally likely outcomes. Its square root is zero point zero one in the first outcome and zero point zero three in the second. We compare taking the average before versus after taking the square root.
+
+$$
+\mathbb E[Y]=0.0005,\quad\mathbb E[\sqrt Y]=0.02,\quad\sqrt{\mathbb E[Y]}\approx0.022361
+$$
+
+Average the variances to obtain zero point zero zero zero five. Average the square roots to obtain zero point zero two. Taking the square root of the average variance instead gives about zero point zero two two three six one. The two operations do not commute.
+
+$$
+s_* =\tau(0.02)/0.0005\approx0.209370,\quad s_{\rm plug}=\tau/\sqrt{0.0005}\approx0.234082
+$$
+
+Using the same daily target as before, the expected-loss optimizer is about zero point two zero nine three seven. Plugging the mean variance into the forecast-scale rule instead gives about zero point two three four zero eight two. Both lie below the zero point seven five cap, so no clipping changes this comparison.
+
+$$
+\mathbb E[J(s_*;Y)]=0.200000<\mathbb E[J(s_{\rm plug};Y)]\approx0.211146
+$$
+
+Substitution into the expanded expected objective gives zero point two for the optimizer and about zero point two one one one four six for the plug-in scale. This is a two-outcome mathematical illustration, not new financial evidence. It explains why optimizing a forecast score and optimizing this decision loss are different questions.
 
 
 ## 8. From a diagnostic to a continuous account
 
 Source: Paper §4.3; archived operational replay and accounting
 
-### 29:40 — The operational direction can change
+### 39:33 — The operational direction can change
 
 Worked illustration • not new market evidence
 
@@ -589,7 +751,7 @@ $$
 
 The allocator scales that direction toward the risk target, clips individual components to one quarter, then rechecks forecast risk and scales down if required. That is different from the fixed-basket diagnostic. Its account returns, fees and funding cannot be substituted into the diagnostic’s log-return basket formula.
 
-### 30:34 — A ledger is a state-transition model
+### 40:26 — A ledger is a state-transition model
 
 Worked illustration • not new market evidence
 
@@ -605,7 +767,7 @@ $$
 
 An independent inventory cashbook records a fill by subtracting quantity change times fill price and the fee. Add marked inventory to recover equity. Both accounting representations should reconcile. Buying one unit at one hundred with a one-unit fee, then marking it at one hundred two, gains one unit of equity net of that fee, before funding.
 
-### 31:25 — Funding, costs and chronology
+### 41:17 — Funding, costs and chronology
 
 Worked illustration • not new market evidence
 
@@ -626,7 +788,7 @@ The replay uses dated rule evidence, rounding and minimums, later hourly trade o
 
 Source: Paper §§5–7; frozen PC results, no new fitting
 
-### 32:24 — One matched sample, several different questions
+### 42:17 — One matched sample, several different questions
 
 Worked illustration • not new market evidence
 
@@ -642,7 +804,7 @@ $$
 
 The account replay compares six models at two declared cost levels, with one shared cash control. All begin at ten thousand USDT. Dates are reused development evidence, not a newly opened untouched confirmation sample. Existing predictions and fixed policies are restored; the final paper stage does not refit or search for a better result.
 
-### 33:22 — Paired uncertainty must respect time dependence
+### 43:15 — Paired uncertainty must respect time dependence
 
 Saved primary comparison • 14-day calendar-block interval
 
@@ -658,7 +820,7 @@ $$
 
 The frozen analysis resamples fourteen-day calendar blocks, with two thousand bootstrap draws and seven- and twenty-eight-day sensitivities. The reported interval spans zero. It does not establish superiority, and it does not establish equivalence. No favorable window or new practical threshold was selected after seeing these results.
 
-### 34:17 — The best marginal score was not the best decision score
+### 44:09 — The best marginal score was not the best decision score
 
 Saved fixed-basket mean excess losses • lower is better
 
@@ -674,7 +836,7 @@ $$
 
 The forecast-scale cap never binds in these historical diagnostics, so cap saturation is not the explanation for the observed result. The paper offers plausible alternatives but does not causally isolate them. A result that a mathematical fixture can produce is not automatically the cause of an empirical pattern.
 
-### 35:09 — All twelve risky account paths lost money
+### 45:01 — All twelve risky account paths lost money
 
 Saved base-cost final equity (USDT) • axis starts at zero
 
@@ -690,7 +852,7 @@ $$
 
 Every risky model loses money under both cost settings. A risk forecast is not an expected-return model, and the fixed long-only policy supplies no proven directional edge. Lower forecast loss, lower realized risk and better account profit are different claims. Cost stress also changes later account-dependent orders, not just a final cash deduction.
 
-### 36:04 — What the completed study establishes
+### 45:57 — What the completed study establishes
 
 Worked illustration • not new market evidence
 
