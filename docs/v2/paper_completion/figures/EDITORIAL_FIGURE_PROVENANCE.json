@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06",
+  "role": "Explanatory schematic; no empirical data regenerated",
+  "pipeline": "https://github.com/dwzhu-pku/PaperBanana",
+  "pipeline_commit": "9ceea039be86dd40294361856a4b7bf097d9e2b7",
+  "generation_models": {
+    "main": "gemini-3.1-pro-preview",
+    "image": "gemini-3.1-flash-image-preview"
+  },
+  "final_rendering": "User-approved local vector redraw of the PaperBanana design",
+  "final_file": "architecture_paperbanana.pdf",
+  "sha256": "1477d3fd7326fe721395070399964d499b5e517554ad3528e2d0ef8e14d2aa26",
+  "verification": "Labels, causal dependencies and limitations checked against the pinned paper; final figure and PDF inspected."
+}

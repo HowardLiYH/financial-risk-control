@@ -2,47 +2,49 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,natbib,hyperref,placeins}
-\hypersetup{pdftitle={From Modular Risk Forecasts to Constrained Portfolio Decisions: An Empirical Study of Mixture-of-Experts in Perpetual Futures Markets},pdfauthor={Author-review draft},pdflang={en-US},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\hypersetup{pdftitle={Do Modular Risk Forecasts Improve Portfolio Decisions? A Frozen-Model Study in Perpetual Futures Markets},pdfauthor={Yuhao Li},pdflang={en-US},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
-\title{From Modular Risk Forecasts to Constrained Portfolio Decisions:\\An Empirical Study of Mixture-of-Experts in Perpetual Futures Markets}
-\author{Author-review technical report\\\small Authorship, affiliations and contributions pending owner review}
-\date{December 2, 2026}
+\title{Do Modular Risk Forecasts Improve Portfolio Decisions?\\A Frozen-Model Study in Perpetual Futures Markets}
+\author{Yuhao Li}
+\date{Technical report: revised December 6, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study whether conditional expert specialization improves financial risk decisions beyond strong conventional variance predictors. A small CPU implementation combines an always-on pooled heterogeneous autoregressive predictor, three independent residual heads and a learned context gate. Earlier synthetic experiments show useful specialization on constructed problems, but historical evidence does not establish an incremental routing benefit. We complete the evaluation using frozen BTC, ETH and SOL perpetual forecasts for calendar 2025. Common causal covariance supports 364 joint dates. Under a fixed-direction constrained risk-target diagnostic, soft routing minus a near-capacity-matched direct-context model has mean excess realized-proxy loss $-0.000668$, with paired 14-day calendar-block 95\% interval $[-0.003251,0.001852]$. Pooled HAR has lower descriptive diagnostic loss than either model. Separately, twelve inverse-volatility account replays using dated execution-rule evidence, native marks, later trade fills and funding all finish below their initial 10000 USDT; soft routing finishes at 9803.37 versus 9820.33 for the direct-context control at base costs. Forecast-scale caps do not bind. The contribution is a reproducible empirical assessment with explicit mathematical and accounting distinctions, not a new mixture algorithm, optimal controller or profitable strategy. All dates are reused development evidence; execution remains a research approximation.
+Improving a variance forecast can change portfolio exposure without improving the resulting risk decision. We examine this relationship for a frozen mixture-of-experts model with a shared autoregressive base, residual specialists and a learned context gate. Archived BTC, ETH and SOL perpetual forecasts for 2025 feed two evaluations: a fixed-direction risk-target diagnostic and a continuous account replay with execution costs and funding. Across 364 joint dates, the mean excess risk-target loss difference between soft routing and a near-capacity-matched direct-context model is $-0.000668$; the paired 95\% interval $[-0.003251,0.001852]$ leaves the incremental benefit unresolved. Pooled HAR has lower descriptive basket forecast and risk-target losses, although soft routing has the lowest marginal forecast loss in the final subset. All twelve risky account replays finish below their initial equity. The study connects forecast scoring, covariance aggregation, constrained actions and reconciled account outcomes while keeping their interpretations separate. Its evidence concerns a fixed model family on reused development dates under stated execution assumptions; it supports an empirical assessment rather than a profitable strategy or a superior routing algorithm.
 \end{abstract}
 
 \section{Introduction}
-A modular financial predictor must pass several distinct tests. Sharing information may help data-poor instruments; specialization may improve a shared forecast; improved predictions may change an admissible decision; and an altered decision may or may not improve an executed account. Passing one test does not imply passing the next. In particular, variance prediction provides no automatic prediction of return direction.
+Variance forecasts support portfolio risk decisions by relating exposure to predicted variability. HAR provides an established forecasting baseline, while global and local models offer different ways to share information across instruments \citep{corsi2009,montero2021}. Mixture-of-experts models add input-dependent specialization to this foundation \citep{jacobs1991,jordan1994}. Recent residual mixtures also apply a shared base, specialists and a gate to financial volatility prediction \citep{ye2026}. These architectures make a concrete question possible: does their additional flexibility improve the decisions induced by a risk forecast?
 
-PopAgent implements a small trainable mixture-of-experts (MoE) for native perpetual risk research. It has an always-on shared predictor, separately parameterized specialists, a context-dependent router, dense soft inference, genuinely sparse top-1 inference and mature-outcome interfaces. Those capabilities enable experiments; they are not evidence of economic superiority. Missing options, liquidation or order-book inputs did not prevent implementation, but interfaces do not turn absent information into observed skill.
+A lower marginal forecast loss answers only part of that question, because portfolio risk combines marginal variances with cross-asset dependence. A policy maps the resulting risk estimate into constrained exposure, and an account then realizes fills, costs and funding. Comparative rankings can change across these transformations because each evaluates a different object. Forecast accuracy also concerns variability, whereas the long-only policy used here supplies no estimate of return direction.
 
-Our primary question is whether the frozen shared-and-specialized variance model adds downstream value over conventional predictors under identical risk constraints. We distinguish a fixed-basket diagnostic, which isolates forecast-induced scale changes, from the existing inverse-volatility allocator, which also changes relative exposure. The diagnostic has an elementary analytic solution. Its hindsight excess loss is an evaluation device, not a tradable oracle or dynamic-control value function.
+We follow a frozen model family through that sequence, using the implementation historically named PopAgent: a pooled HAR base with bounded residual specialists and a learned context gate. A direct-context model uses the same information and nearly the same correction-parameter count, so it tests whether the routing package adds value beyond a nonlinear correction. Conventional and uniform-mixture controls provide additional reference points. The final evaluation restores existing forecasts and checkpoints without fitting or selecting a new model.
 
-Our contribution is a compact executable adaptation, a controlled comparison retaining negative results, and a connection from frozen forecasts through common covariance to an independently reconciled continuous account. The final sample exhibits a descriptive ranking reversal: its best marginal forecast score is not its best aggregate risk-target score. Combining existing MoE, risk forecasting and portfolio components does not establish algorithmic priority. A transparent empirical limitations report is a valid endpoint.
+Two evaluations isolate different consequences of those forecasts (Figure~\ref{fig:architecture}). A fixed-direction diagnostic lets forecasts change only portfolio scale and admits an analytic constrained solution. A separate inverse-volatility allocator also changes relative exposure and runs through continuous accounts. Both use the same causal correlation estimator, but their losses have different meanings. Earlier work already compares volatility accuracy with portfolio outcomes \citep{wade2026,yatawara2026}; our contribution is the explicit evaluation of this frozen residual-mixture family under the declared perpetual-market accounting contract.
 
-\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/architecture.pdf}
-\caption{Forecast-to-decision architecture (schematic). Two distinct evaluators use the same forecasts. Future realized outcomes enter evaluation and mature feedback, never the current action. No live operation is enabled.}
+The final evidence leaves the router increment unresolved. Its primary risk-target interval spans benefit and harm, while pooled HAR has lower descriptive joint-risk losses. The best marginal forecast score therefore fails to identify the best risk-target score in this sample. Every risky account replay ends below initial equity. We report the forecast, decision and account results together, including earlier positive controls and unfavorable studies, so the architecture's capabilities can be assessed separately from its financial usefulness.
+
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/architecture_paperbanana.pdf}
+\caption{Frozen forecasts feed two distinct decision evaluations. A shared HAR base and routed log-variance corrections produce positive variance forecasts; a common causal correlation estimate supplies covariance. The fixed-basket diagnostic changes scale, while the account replay also changes relative exposure and includes execution costs and funding. Realized outcomes enter evaluation after maturity, never the current action.}\label{fig:architecture}
 \end{figure}
 
 \section{Related work and originality boundaries}
-Input-dependent mixtures are classical \citep{jacobs1991,jordan1994}. Sparse conditional execution \citep{shazeer2017} and always-on shared experts \citep{dai2024} are architectural precedents, not financial evidence. General time-series mixtures \citep{moirai2025} also precede this implementation. Structured continual-learning results \citep{li2025} do not prove that monthly financial refits preserve recurring knowledge.
+The architecture combines established mixture mechanisms. Input-dependent experts precede neural sparse routing \citep{jacobs1991,jordan1994}; sparse execution \citep{shazeer2017}, dedicated shared experts \citep{dai2024} and time-series mixtures \citep{moirai2025} provide further precedents. We adapt these ideas to a small variance predictor. Structured continual-learning theory \citep{li2025} supplies no retention guarantee for the monthly financial refits used here.
 
 The closest architecture is the regime-gated residual mixture of \citet{ye2026}: a frozen base, residual specialists, soft gating and matched controls for five-day equity volatility. Its positive results and weaker hard routing contrast with our narrower, inconclusive market increment. A recent Bitcoin residual mixture \citep{liu2026} also rules out a first-crypto-residual-MoE claim; only its indexed abstract was accessible. Event-conditioned return mixtures with portfolio evaluation already exist \citep{event2026}. The original publisher lists that paper as published, with no identified correction/retraction notice on its accessible page. This limited check is not exhaustive status clearance or decisive positive evidence.
 
 Global/local forecasting \citep{montero2021}, HAR \citep{corsi2009}, cross-market pooling and volatility timing \citep{bollerslev2018} supply strong conventional foundations. Linear models can be difficult to beat, with differing statistical and economic rankings \citep{branco2024}. Financial regime-dependent variance predates neural gates \citep{hamilton1994}. Perpetual funding can inform Bitcoin spot-volatility prediction \citep{kim2026}, but that target is not our native perpetual RV. Funding-based contract pricing \citep{ackerer2026} likewise does not imply tradable predictability.
 
-The question itself has direct prior art. \citet{wade2026} compares volatility accuracy, ranking and portfolio outcomes, finding different best models. \citet{yatawara2026} provides another recent forecast/portfolio precedent. We therefore narrow the claim to a frozen residual-MoE family, explicit risk-scale diagnostic and perpetual accounting assumptions. Full text was inaccessible for some closest papers, including Branco and Kim. The companion register marks unknown samples, features and costs rather than inferring them from abstracts.
+Forecast-to-portfolio evaluation also has direct precedents. \citet{wade2026} compares volatility accuracy, ranking and portfolio outcomes and finds different best models; \citet{yatawara2026} provides another forecast/portfolio study. Our empirical scope is a frozen residual-MoE family with a fixed risk-scale diagnostic and explicit perpetual accounting assumptions. The companion literature register records incomplete source access, including unavailable full texts for Branco and Kim, and leaves their unverified samples, features and costs unspecified.
 
 Risk management has different objectives. Inverse-variance management \citep{moreira2017} differs from inverse-standard-deviation target-risk scaling. The constant conditional Sharpe-ratio setting of \citet{bollerslev2018} gives a specific utility interpretation, not a universal justification for our fixed 10\% target. Asset and cost differences matter \citep{harvey2018}. Decision-focused prediction \citep{elmachtoub2022} trains for induced decisions; our models are forecast-trained and decision-evaluated. Actual multiperiod trading and drawdown control \citep{boyd2017,nystrup2019} optimize a horizon. The repeated one-step policy here does not implement those algorithms.
 
 \section{Predictive objects and trainable architecture}
 \subsection{Native risk and causal clocks}
-Let $t$ be a UTC daily origin and $i$ a native USDT perpetual. The information set $\mathcal F_t$ contains observations admitted by modeled availability before the decision. Actual archive receipt times are separate. Assuming a bar is available five minutes after its boundary does not establish an observed historical receipt.
+The prediction target and its availability clock determine which observations may influence a decision. Let $t$ denote a UTC daily origin and $i$ a native USDT perpetual. The modeled information set $\mathcal F_t$ admits only observations available before the decision. Archive receipt timestamps are recorded separately: a five-minute modeled publication delay is an availability assumption, not an observed historical receipt.
 
 The target is next-day native trade log realized variance:
 \begin{equation}
@@ -54,7 +56,7 @@ Twenty-five valid endpoints are required, with positive native activity and no i
 Let $L_{i,t}$ be trailing 24-hour RV ending one hour before origin. HAR inputs are logs of means of $L$ over the last 1, 7 and 30 daily origins, floored at $10^{-12}$ before logging. EWMA uses $e_t=.94e_{t-1}+.06L_t$ on valid states. Local HAR fits each asset; pooled V3 shares slopes with penalized asset intercepts. Training-only standardization, ridge and residual smearing produce positive forecasts. This is a declared log-variance HAR adaptation.
 
 \subsection{Shared base, independent heads and learned gate}
-Let the always-on shared prediction be $v^0>0$, standardized HAR features $x\in\R^3$ and context $c\in\R^9$. Context contains two log-RV ratios, log verified age capped at 3650 days, an unknown-age flag and five asset-class indicators. Transforms use only the mature training prefix; unknown historical age is not invented.
+The shared base captures common variance structure; residual heads express bounded departures from it, and the gate weights those departures using context. Let $v^0>0$ be the shared prediction, $x\in\R^3$ the standardized HAR features and $c\in\R^9$ the context. Context comprises two log-RV ratios, log verified age capped at 3650 days, an unknown-age flag and five asset-class indicators. Transformations are fitted only on mature training data, and unknown historical age remains explicitly unknown.
 
 With augmented vectors $\tilde x\in\R^4$, $\tilde c\in\R^{10}$ and three heads, define
 \begin{align}
@@ -63,7 +65,7 @@ a_k(c)&=u_k^\top\tilde c,\qquad g_k(c)=\frac{e^{a_k}}{\sum_{\ell=1}^{3}e^{a_\ell
 \delta(x,c)&=\sum_{k=1}^{3}g_k(c)\rho_k(x),\\
 \hat v&=\exp\!\left[\operatorname{clip}\!\left(\log v^0+\delta,\log10^{-12},\log10\right)\right].
 \end{align}
-The gate lies on the simplex, so $|\delta|\leq3$. This is a mixture of bounded log-variance corrections, not a mixture density or arithmetic mixture of expert variances. Each head and the router have separate parameters and Adam states. Dense training evaluates all heads. Top-1 inference evaluates only the selected head; that capability does not establish its preferred accuracy/compute tradeoff.
+Because the gate weights are nonnegative and sum to one, the combined correction satisfies $|\delta|\leq3$. The model mixes bounded corrections to log variance; it is neither a mixture density nor an arithmetic average of expert variances. Each head and the router have separate parameters and Adam states. Dense training evaluates every head, whereas top-1 inference evaluates only its selected head. The evaluation must determine whether that sparse inference capability offers a useful accuracy/computation tradeoff.
 
 For $y\geq0,v>0$, absolute QLIKE is $\ell(v,y)=\log v+y/v$. Away from final clipping, $\partial\ell/\partial\log v=1-y/v$. Applying the softmax derivative gives
 \begin{align}
@@ -72,10 +74,10 @@ For $y\geq0,v>0$, absolute QLIKE is $\ell(v,y)=\log v+y/v$. Away from final clip
  &=\sum_k\rho_k g_k(\mathbf1_{k=j}-g_j)=g_j(\rho_j-\delta),\\
 \frac{\partial\ell}{\partial u_j}&=(1-y/v)g_j(\rho_j-\delta)\tilde c.
 \end{align}
-The gate responds to each correction relative to the mixture, mediated by forecast error. Nonuniform weights alone do not prove economically useful specialization. The code also includes clipping derivatives, sample averaging, ridge gradients and global gradient clipping, verified with finite differences.
+The factor $g_j(\rho_j-\delta)$ compares head $j$ with the current mixture, while $(1-y/v)$ supplies the forecast-error direction. A nonuniform gate can therefore reflect different corrections without establishing useful financial specialization. Finite-difference checks cover the task derivatives together with final clipping, sample averaging, ridge terms and global gradient clipping.
 
 \subsection{Controls, out-of-fold training and retained states}
-B4 uses the same features/context in a three-hidden-unit tanh correction: 43 correction parameters. MR-S has 42: 12 head and 30 router parameters. B5 fixes equal gate weights and has 12 parameters. B4 is the near-capacity/information-matched comparator; B5 is a smaller uniform-head control. Shared V3 parameters are additional and identical. B0 is EWMA, B1 local HAR, B2 pooled V3 and B3 static V4 with asset slope deviations.
+The controls separate routing from information and capacity. B4 applies a three-hidden-unit tanh correction to the same features and context, using 43 correction parameters. MR-S uses 42, split into 12 head and 30 router parameters; their shared V3 base is additional and identical. B5 has 12 correction parameters and fixes equal head weights, so it tests a smaller uniform mixture. The conventional references are B0 (EWMA), B1 (local HAR), B2 (pooled V3) and B3 (static V4 with asset slope deviations).
 
 Earlier MR fits used 300 full-batch Adam steps, learning rate .02, betas .9/.999, epsilon $10^{-8}$, ridge .001 and gradient cap 10. Seeds 3701--3703 are retained and averaged as variance predictions; no favorable seed or iterate is selected. Shared training predictions are chronological out-of-fold: a base fitted before a fold predicts that fold, then later residual fits use only mature labels from those forecasts. Substituting in-sample residuals would give corrections an unrealistically strong training base.
 
@@ -83,7 +85,7 @@ Historical refits are monthly. Separate learning states and mature-feedback inte
 
 \section{From forecasts to constrained risk decisions}
 \subsection{Common causal covariance}
-For synchronized hourly return vectors $r_{t,j}\in\R^3$, define realized covariance $Q_t=\sum_{j=1}^{24}r_{t,j}r_{t,j}^\top$. The unchanged XP estimator averages the last 60 valid daily $Q_d$ satisfying $d+24\mathrm h+5\mathrm{min}<t$, requiring at least 30. After correlation normalization, it shrinks toward identity:
+The covariance construction holds dependence estimation fixed so that forecast differences enter through marginal variances. For synchronized hourly return vectors $r_{t,j}\in\R^3$, realized covariance is $Q_t=\sum_{j=1}^{24}r_{t,j}r_{t,j}^\top$. The unchanged XP estimator averages the last 60 valid daily matrices satisfying $d+24\mathrm h+5\mathrm{min}<t$, with at least 30 required. Correlation normalization and shrinkage toward identity then give
 \begin{equation}
 R_t=.8\widetilde R_t+.2I,\qquad
 D_t=\operatorname{diag}(\sqrt{v_{1,t}},\sqrt{v_{2,t}},\sqrt{v_{3,t}}),\qquad
@@ -92,7 +94,7 @@ D_t=\operatorname{diag}(\sqrt{v_{1,t}},\sqrt{v_{2,t}},\sqrt{v_{3,t}}),\qquad
 All models use identical $R_t$ and eligibility; each supplies its own marginal variances. Outer products and their average are positive semidefinite (PSD). With positive diagonal, correlation normalization preserves PSD, and shrinkage adds a positive-definite component. For any vector $z$, $z^\top\Sigma_tz=(D_tz)^\top R_t(D_tz)\geq0$. This guarantees coherent quadratic modeled risk, not future calibration.
 
 \subsection{Fixed-direction diagnostic and analytic minimizer}
-Fix $b=(1/3,1/3,1/3)^\top$ and daily standard-deviation target $\tau=.10/\sqrt{365}$. For exposure $w=sb$, gross exposure is $s$. Gross limit 1 and per-asset limit .25 give
+To isolate the scale decision, hold the basket direction fixed at $b=(1/3,1/3,1/3)^\top$. The daily standard-deviation target is $\tau=.10/\sqrt{365}$, and exposure is $w=sb$. Because $b$ is nonnegative and sums to one, gross exposure equals $s$. A gross limit of 1 and a .25 per-asset limit imply
 \begin{equation}
 s_{\max}=\min\left(1,\min_i\frac{.25}{|b_i|}\right)=.75.
 \end{equation}
@@ -105,7 +107,7 @@ For $z>0$, differentiating explicitly gives
 \frac{\partial J}{\partial s}=\frac{2\sqrt z}{\tau}\left(\frac{s\sqrt z}{\tau}-1\right),
 \qquad \frac{\partial^2J}{\partial s^2}=\frac{2z}{\tau^2}>0.
 \end{equation}
-The unconstrained minimizer is $\tau/\sqrt z>0$. The derivative is negative below it and positive above it. If it exceeds the upper boundary, the objective decreases throughout the feasible interval, so the boundary minimizes it. Thus
+Setting the first derivative to zero gives the unconstrained minimizer $\tau/\sqrt z$. The positive second derivative makes the objective strictly convex. If this minimizer lies above the upper limit, the objective decreases throughout the feasible interval and the upper boundary is optimal. Hence the constrained action is
 \begin{equation}\label{eq:scale}
 s(z)=\min\{.75,\tau/\sqrt z\}.
 \end{equation}
@@ -115,7 +117,7 @@ At origin use only $s(h)$. After maturity, evaluate
 \begin{equation}\label{eq:regret}
 \mathcal R(h,y)=J(s(h);y)-J(s(y);y)\geq0.
 \end{equation}
-Nonnegativity follows because $s(y)$ minimizes the same realized objective on the same feasible interval. The hindsight scale is never available to the strategy. This is excess realized-proxy risk-target loss, not return regret, a true-variance oracle or a dynamic value function. Cash has loss 1 rather than being declared best merely for eliminating exposure.
+The evaluator subtracts the smallest loss attainable with the same realized proxy and feasible scale interval. Since $s(y)$ is that minimizer, the difference is nonnegative. The deployed policy still uses only $s(h)$: $s(y)$ becomes available after maturity. Thus $\mathcal R$ measures excess realized-proxy risk-target loss, not return regret, true-variance error or dynamic-control value. Cash receives loss 1 rather than winning automatically by eliminating exposure.
 
 When neither cap binds and $y>0$, substitution gives
 \begin{equation}
@@ -123,11 +125,11 @@ When neither cap binds and $y>0$, substitution gives
 \end{equation}
 These losses differ. With $u=\sqrt{y/h}$, $Q-\mathcal R=2(u-1-\log u)\geq0$ by $\log u\leq u-1$. Pointwise ordering of two losses does not imply identical model rankings. At $y/h=4$, the excess loss is 1 whereas QLIKE is $3-\log4\approx1.614$. If two forecasts both induce the cap, their actions coincide despite different forecast scores. Independent grid minimization, uncapped identities and boundary fixtures verify the derivation.
 
-The construction is elementary and not claimed as a new theorem or proper conditional-variance score. For a random proxy $Y$ with appropriate finite moments,
+The analytic action is a standard constrained minimizer; its loss is not asserted to be a proper score for conditional variance. To see the distinction, expand the square before taking expectation. For a random proxy $Y$ with the required finite moments,
 \begin{equation}
 \E J(s;Y)=s^2\E Y/\tau^2-2s\E\sqrt Y/\tau+1.
 \end{equation}
-When $\E Y>0$, the unconstrained expected-loss minimizer is $s=\tau\E\sqrt Y/\E Y$, generally not $\tau/\sqrt{\E Y}$. Expectation does not commute with the square root. Robust forecast-loss comparison with imperfect variance proxies has separate assumptions \citep{patton2011}; they do not automatically transfer to this nonlinear diagnostic. No Bellman/HJB result, market-stability guarantee or multiperiod performance bound follows.
+When $\E Y>0$, differentiating this expected loss gives the unconstrained scale $s=\tau\E\sqrt Y/\E Y$. It generally differs from $\tau/\sqrt{\E Y}$ because expectation and the square root do not commute. The assumptions for robust forecast comparison with noisy variance proxies \citep{patton2011} therefore require separate consideration for this nonlinear diagnostic. The calculation supplies neither a Bellman/HJB result nor a market-stability or multiperiod performance guarantee.
 
 \subsection{Operational allocation and account transition}
 The distinct XP operational controller sets
@@ -158,34 +160,36 @@ Analysis code was committed before downstream scoring, which prevents within-pac
 
 \section{Results}
 \subsection{Earlier sharing and specialization evidence}
-XV's young-contract comparison comprised 383 matched rows, 123 observed dates, ten contracts and six distinct listing dates. Pooled V3 improved normalized QLIKE 22.14\% over local HAR on this subset. Static V4 added only 0.46\% over V3, with an interval spanning zero. V4 versus local passed its 14-day exploratory rule, but its 28-day sensitivity crossed zero. This is a limited sharing lead, not proof of a specialist increment or ten independent launch experiments.
+Earlier evidence favored pooling more clearly than additional specialization. XV compared 383 matched rows across 123 observed dates, ten contracts and six distinct listing dates. Pooled V3 reduced normalized QLIKE by 22.14\% relative to local HAR. Static V4 added only 0.46\% over V3, with an interval spanning zero. V4/local passed the exploratory 14-day rule, but its 28-day interval crossed zero. The result supports a bounded sharing lead, with limited independent listing support.
 
 MR then ran 48 synthetic cases: eight seeds in each of six families. On the separable family, normalized QLIKE was .216295 for shared B2, .081287 for B4, .076793 for soft MR-S and .141184 for top-1. All eight separable positive controls passed. B4 beat MR-S in the rare-family mean (.072631 versus .076085). Recurrence exposed harm: MR-S .329126, versus B4 .300263 and shared .313359. Top-1 was worse than soft routing in every family despite genuinely skipping inactive heads. Implementation and preferred scientific mechanism are different conclusions.
 
 The historical MR study retained 549 correction fits and all three seeds. On 2445 matched 2026 cross-asset rows over 304 dates, MR-S versus B4 improved normalized QLIKE only .0563\%; the absolute difference was $-.00027643$ with interval $[-.00444858,.00381832]$. MR-S also scored worse than pooled B2 and uniform B5. On the separate 4560-row/1520-date legacy sample, MR-S was .3837\% worse than B4, again with an interval spanning zero. Those results and masks are preserved, not replaced or pooled with the final subset.
 
 \subsection{Final forecast and fixed-basket comparison}
-Table~\ref{tab:forecast} shows all six arms. B3's same-mask marginal QLIKE is .343593. MR-S has the lowest marginal point loss in this 2025 subset, while B2 has the lowest basket QLIKE and excess risk-target loss. Covariance aggregation includes cross terms; marginal and joint-risk rankings need not coincide. This observed reversal is descriptive, not a tested claim of superiority or identification of the responsible error mechanism.
+The final sample ranks marginal and basket forecasting differently (Table~\ref{tab:forecast}). MR-S has the lowest marginal point loss, whereas B2 has the lowest basket QLIKE and excess risk-target loss. B3's same-mask marginal QLIKE is .343593. Cross terms enter covariance aggregation, so a marginal advantage need not survive the portfolio transformation. Figure~\ref{fig:forecast} shows both forecast objects. The observed reversal is descriptive; the study neither tests its superiority nor identifies the error mechanism responsible.
 
 \begin{table}[ht]\centering\small\input{figures/forecast_table.tex}
 \caption{Common PC sample: 364 joint dates/1092 asset rows. Q is normalized QLIKE; excess loss is equation~\eqref{eq:regret}, dimensionless. Mean scale is fixed-basket gross exposure as a fraction of equity. Exposure itself is not a performance score.}\label{tab:forecast}
 \end{table}
 
-The primary effect is $-.0006682233$, with 14-day interval $[-.0032509171,.0018521806]$. The 7-day interval is $[-.0029800561,.0016211854]$ and the 28-day interval $[-.0030465868,.0017453937]$. All span harm and benefit. The point gain does not establish superiority, practical importance or equivalence. B2's excess loss .148005 is lower than MR-S .157253 and B4 .157921.
+The primary router contrast remains inconclusive. MR-S minus B4 is $-.0006682233$, with 14-day interval $[-.0032509171,.0018521806]$. Figure~\ref{fig:diagnostic} shows the primary interval. Both fixed sensitivity intervals also span benefit and harm: $[-.0029800561,.0016211854]$ for seven days and $[-.0030465868,.0017453937]$ for 28 days. These estimates establish neither superiority, practical importance nor equivalence. Descriptively, B2's excess loss is .148005, below MR-S .157253 and B4 .157921.
 
-No forecast-scale cap binds in any arm: MR-S/B4 both-cap and one-cap fractions are zero; neither-cap is one. The hindsight oracle is capped on one date, giving mean oracle loss .0001262824. Thus cap-induced action equivalence is mathematically and fixture supported, but is \emph{not observed here as an explanation}. Operational clipping also leaves planned forecast variance unchanged in this sample.
+Binding forecast caps cannot explain the observed ranking reversal. No arm reaches its forecast-scale cap: MR-S/B4 both-cap and one-cap fractions are zero, and neither-cap is one. The hindsight oracle is capped on one date, with mean oracle loss .0001262824. Fixtures establish the mathematical possibility of cap-induced action equivalence, but it is not the observed mechanism here. Operational clipping likewise leaves planned forecast variance unchanged in this sample.
 
 MR-S and B4 scales differ on every eligible date. Their median absolute difference is .00230494 of equity, 95th percentile .00647271 and maximum .02108950. Mean realized daily risk proxy is .00515628 for MR-S and .00516955 for B4 versus target .00523424; over-target fractions are 42.86\% and 42.03\%. Lower risk alone is not better targeting, because systematic underexposure also lowers risk.
 
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/forecast_losses.pdf}
-\caption{Same-mask normalized forecast losses. Marginal Q averages three asset losses; basket Q evaluates covariance-aggregated fixed-basket variance. Bars are descriptive means, not independent-arm uncertainty estimates.}
+\caption{Marginal and basket forecast rankings differ. Marginal Q averages three asset losses; basket Q evaluates covariance-aggregated fixed-basket variance. Bars are descriptive means, not independent-arm uncertainty estimates.}
+\label{fig:forecast}
 \end{figure}
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/control_diagnostic.pdf}
-\caption{All-arm proxy loss, the single primary MR-S minus B4 contrast with 14-day paired interval, and scale comparison. The diagonal means equal action; .75 is the common cap. Future realized outcomes never enter the selected scales.}
+\caption{The primary router increment remains uncertain. Panels show all-arm proxy loss, the MR-S minus B4 contrast with its 14-day paired interval, and scale comparison. The diagonal means equal action; .75 is the common cap. Future realized outcomes never enter the selected scales.}
+\label{fig:diagnostic}
 \end{figure}
 
 \subsection{Cost-bearing continuous accounts}
-All twelve risky paths end below 10000 USDT; cash remains unchanged (Table~\ref{tab:account}). Base MR-S ends at 9803.37, versus B4 9820.33 and B2 9884.34. EWMA ends highest among risky paths at 9919.62 despite weaker forecast and diagnostic losses. These are inspected P1 outcomes, not inferential alpha rankings or recommendations about future markets.
+Every risky account ends below its initial 10000 USDT, while cash is unchanged (Table~\ref{tab:account}). At base costs, MR-S finishes at 9803.37, B4 at 9820.33 and B2 at 9884.34. EWMA finishes highest among risky paths at 9919.62 despite weaker forecast and diagnostic losses. Figure~\ref{fig:execution} separates account risk, exposure and costs. These outcomes describe the inspected long-only P1 policy and execution contract; they are not inferential alpha rankings or predictions about future markets.
 
 MR-S annualized daily account volatility is 11.083\%, versus 11.075\% for B4 and 10.595\% for B2. Mean hourly gross exposure is 19.831\%, 19.797\% and 19.250\%. Realized risk need not equal the nominal forecast target: covariance error, changing direction, order admission, funding and costs enter equity. Less risk accompanied by less exposure would not by itself prove economic superiority.
 
@@ -195,11 +199,12 @@ Base MR-S incurs 55.24 USDT of fees plus adverse slippage and $-82.44$ USDT fund
 \caption{All 13 account cases, 365 days each. Cost 1 is 5+1 bp fee/slippage; cost 2 is 10+2 bp. Equity and costs are USDT; Vol. is annualized daily mark-equity volatility, DD maximum hourly drawdown and Gross mean hourly exposure as \% of equity. Residual inventory remains marked, not liquidated.}\label{tab:account}
 \end{table}
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/execution_risk_cost.pdf}
-\caption{Actual account risk, exposure and explicit execution costs. First two panels use base costs; the dashed line is the nominal 10\% target. Funding is separately reported in the table. These quantities differ from fixed-basket log-risk proxies.}
+\caption{Account risk differs from the forecast target. Panels show realized volatility, exposure and explicit execution costs. First two panels use base costs; the dashed line is the nominal 10\% target. Funding is separately reported in the table. These quantities differ from fixed-basket log-risk proxies.}
+\label{fig:execution}
 \end{figure}
 
 \section{Discussion and limitations}
-The evidence supports retaining a trainable research implementation while declining to promote this exact router. The synthetic positive control shows that it can learn a separable constructed problem. Historical nonuniform gates and different head outputs are insufficient evidence of useful specialization. A direct-context model can express related nonlinear corrections without routing; simpler pooled or uniform controls can compete. These are plausible explanations, not causal attributions demonstrated by this study.
+The architecture works as a trainable research system, but the evidence does not justify promoting this router. Its separable synthetic positive control demonstrates an expressible learning mechanism. Historical gate variation and distinct head outputs supply weaker evidence: a direct-context model can express related corrections, and pooled or uniform alternatives remain competitive. These explanations are compatible with the results, but no attribution experiment isolates them.
 
 Sharing and specialization remain separate questions. XV's young-contract pooling lead has limited independent listing support. It does not imply that extra slopes or routed heads improve mature crypto. Conversely, an inconclusive router result does not show that every mixture or future information domain is useless. The conclusion concerns a fixed architecture, information set, fit budget and reused sample. No post-result search is conducted to manufacture a favorable model.
 
@@ -209,14 +214,14 @@ Source and execution limitations remain material. Current archives can be revise
 
 Earlier options-index and taker-flow tests did not establish incremental information value on their own matched samples. They are separate evidence, summarized in the supplement. The focused options-information study is blocked before acquisition by required 2026 surface coverage/metadata; no comparison result exists. A focused funding-information study was not started. We do not replace missing findings with surrogate years or literature claims.
 
-The controlled state is a portfolio, not the market. The policy reacts to observations but neither learns action-conditioned market dynamics nor optimizes a horizon. Learning Allocation supplies a separate perspective on capacity, activation, updates and retention. InformationEfficientControl is the owner's separate forward physical-control direction. Neither transfers a theorem or efficacy result to finance; private project results are not reproduced here. Their high-level relationship is supplementary interview material, with domain and algorithmic boundaries preserved.
+The controlled state is the portfolio account. Market observations enter as exogenous inputs; the policy neither learns action-conditioned market dynamics nor optimizes a planning horizon. The separate Learning Allocation and InformationEfficientControl projects connect this portfolio to broader questions about learning resources and physical control. Their relationship supplies research context, not a transferred theorem or financial efficacy result; no separate project experiment enters the estimates here.
 
 \section{Conclusion and reproducibility}
-This package completes a working shared-specialist architecture and bounded forecast-to-control evaluation without requiring a positive result. Its strongest conclusion is an empirical limitation: the router's primary risk-target increment is inconclusive; pooled HAR has better descriptive joint-risk losses; and all P1 risky account paths lose money under the declared assumptions. No algorithmic priority, reliable alpha, continual-retention achievement or deployment readiness is established.
+The frozen evaluation finds no reliable incremental risk-target benefit from this residual router. Its primary interval spans benefit and harm, pooled HAR has lower descriptive joint-risk losses, and every risky P1 account loses money under the stated execution assumptions. The report's contribution is the explicit path from a working shared-specialist model to risk actions and reconciled account outcomes, with all unfavorable results retained. Algorithmic priority, reliable alpha, continual retention and deployment readiness remain unestablished.
 
 Code, protocols, hashes and public derived tables accompany the report. Larger permitted inputs, model states and complete journals remain local. A fresh 312-member source/input extraction reproduces the diagnostic and all 13 compressed account journals byte-for-byte without training. This is local reproducibility, not external replication or an independent backup. Earlier-checkpoint forecast regeneration agrees within $1.04\times10^{-17}$ due to batch arithmetic; checkpoint fingerprints are exact. B0 loads its causal archived EWMA state rather than reconstructing all raw inception history. All 174060 account states reconcile with maximum discrepancy $7\times10^{-35}$ USDT.
 
-The final package makes zero new market-data/account requests and spends zero externally. Schedules, logging and live/test trading remain disabled, and reserved outcomes remain unopened. Canonical engineering completion stays 78/126; external, optional and scientific gates are not manuscript-completion criteria. Source commits, resource accounting and reproduction commands accompany the supplement/checkpoint. Authorship, affiliations, contributions and AI-assistance disclosures need owner review. This is an author-review technical report, not a peer-reviewed, accepted or submitted publication.
+The completed package makes zero new market-data or account requests and incurs zero external spending. Schedules, logging and live/test trading remain disabled; reserved outcomes remain unopened. Canonical engineering completion is 78/126, a separate register from manuscript completion. Exact source commits, resource accounting and reproduction commands accompany the supplement. This is a technical report for author review, without peer-reviewed, accepted or submitted publication status.
 
 \FloatBarrier
 \setlength{\bibsep}{1pt}

@@ -24,6 +24,8 @@
   <a href="#implementation-status">Implementation status</a>
 </p>
 
+**Paper updated 6 December 2026.** [Read the revised paper](docs/v2/paper_completion/paper.pdf) · [Revision details and previous version](docs/v2/paper_completion/EDITORIAL_REVISION_20261206.md). The completed evidence and scientific conclusions are unchanged.
+
 > **Research complete · Technical report / author-review draft.** The implementation and frozen empirical comparison are complete. Learned routing has not demonstrated incremental financial value over strong conventional controls. **Financial Risk and Control** is the current repository identity; **PopAgent** names the preserved historical system.
 
 ## Watch the full ground-up tutorial
@@ -189,7 +191,7 @@ The completed source restoration reproduced **all 13 compressed journals byte-fo
 
 | Start with | What it contains |
 |---|---|
-| [Paper](docs/v2/paper_completion/paper.pdf) | 13-page author-review technical report: question, mathematics, comparisons and limitations |
+| [Paper](docs/v2/paper_completion/paper.pdf) | 14-page revised technical report (6 December 2026): question, mathematics, comparisons and limitations |
 | [Supplement](docs/v2/paper_completion/supplement.pdf) | Earlier negative findings, timing, execution and reproduction details |
 | [Research brief](docs/v2/paper_completion/INTERVIEW_RESEARCH_BRIEF.md) | Problem, method, evidence and limits |
 | [Editable manuscript and build guide](docs/v2/paper_completion/BUILD_AND_REPRODUCE.md) | LaTeX sources, figures, local toolchain and archive requirements |
@@ -243,4 +245,4 @@ The completed scientific snapshot is [`cd7c622`](https://github.com/HowardLiYH/f
 
 [Learning Allocation](https://github.com/HowardLiYH/learning-allocation) studies modular learning, resource allocation and retention. Financial Risk and Control studies empirical financial risk decisions. Their domains, experiments and claims remain distinct.
 
-When referring to this work, identify the report title, version and scientific snapshot used. It is a technical-report draft with authorship and affiliations pending owner review; no peer review, venue acceptance or DOI is claimed. Data-source permissions remain separate from repository visibility. The small identity mark is an original schematic; the result figures retain their source receipts.
+When referring to this work, identify the report title, version and scientific snapshot used. It is a technical-report draft by Yuhao Li; no peer review, venue acceptance or DOI is claimed. Data-source permissions remain separate from repository visibility. The small identity mark is an original schematic; the result figures retain their source receipts.
